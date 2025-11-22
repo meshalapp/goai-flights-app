@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GOAI Flights - احجز رحلتك الذكية" />
+  <title>GOAI Flights - Book It Smart</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--tpwl-search-result-background, #f8f9fa);
+    }
+    body.goai-hide #searchHeader {
+      display: none !important;
+    }
+  </style>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+    :root {
+        --tpwl-font-family: "Noto Sans";
+        --tpwl-headline-text: #FFFFFF;
+        --tpwl-links: #2525ff;
+        --tpwl-main-text: #353333;
+        --tpwl-search-form-background: #2B8BD5;
+        --tpwl-search-result-background: #F6F7F8;
+    }
+</style>
+
+<script data-noptimize="1" data-cfasync="false" data-wpfc-render="false">
+    (function () {
+        const script = document.createElement("script");
+        script.async = 1;
+        script.type = "module";
+        script.src = "https://tpwdg.com/wl_web/main.js?wl_id=650";
+        document.head.appendChild(script);
+
+        function setCookie(name, value) {
+            var d = new Date();
+            d.setTime(d.getTime() + 31536000000);
+            var host = window.location.hostname.split('.');
+            document.cookie = name + '=' + value + ';expires=' + d.toUTCString() + ';path=/;domain=' + (host.length > 1 ? host.slice(-2).join('.') : window.location.hostname);
+        };
+
+        window.tpwlCurrencyChange = function(value) {
+            setCookie('tpwl_currency', value);
+        };
+
+        window.tpwlLocaleChange = function(value) {
+            setCookie('tpwl_locale', value);
+            window.location.reload();
+        };
+
+        window.TPWL_CONFIGURATION = {
+            version: "v2",
+            ab_flag: "",
+            ab_variant: "",
+            ab_evaluation_id: ""
+        };
+
+        window.TPWL_EXTRA = {
+            currency: "SAR",
+            marker: "676985",
+            trs: "464154",
+            domain: "flights.goaiapp.com",
+            locale: "AR",
+            link_color: "2525ff"
+        };
+
+        function scrollToResults() {
+            const resultsBlock = document.getElementById('tpwl-tickets');
+            if (!resultsBlock) return;
+
+            const headerBlock = document.querySelector('.tpwl-search-header');
+            const topOffset = parseInt(resultsBlock.offsetTop, 10);
+            const offset = !!headerBlock && window.getComputedStyle(headerBlock).position === 'sticky' 
+                ? topOffset - parseInt(headerBlock.clientHeight, 10) 
+                : topOffset;
+
+            window.scrollTo({
+                top: offset,
+                behavior: 'smooth'
+            });
+        }
+
+        function checkFlightSearchParam() {
+            const hasFlightSearch = /flightSearch=\w+/.test(window.location.href);    
+
+            if (hasFlightSearch && 'scrollBehavior' in document.documentElement.style) {
+                scrollToResults();
+            }
+
+            const widgetsBlock = document.querySelector('.tpwl-widgets__wrapper');
+            if (!widgetsBlock) return;
+
+            if (hasFlightSearch) {
+                const resultsBlock = document.getElementById('tpwl-tickets');
+                if (!resultsBlock) {
+                    widgetsBlock.style.display = 'none';
+                    return;
+                }
+
+                const checkInterval = setInterval(function() {
+                    const height = resultsBlock.offsetHeight;
+                    
+                    if (height > 0) {
+                        widgetsBlock.style.display = 'none';
+                        clearInterval(checkInterval);
+                    }
+                }, 100);
+
+                setTimeout(function() {
+                    clearInterval(checkInterval);
+                }, 10000);
+
+                if (resultsBlock.offsetHeight > 0) {
+                    widgetsBlock.style.display = 'none';
+                    clearInterval(checkInterval);
+                }
+            } else {
+                widgetsBlock.style.display = 'flex';
+            }
+        }
+
+        window.addEventListener('load', function() {
+            checkFlightSearchParam();
+
+            const originalPushState = history.pushState;
+            const originalReplaceState = history.replaceState;
+
+            history.pushState = function (...args) {
+                originalPushState.apply(this, args);
+                checkFlightSearchParam();
+            };
+
+            history.replaceState = function (...args) {
+                originalReplaceState.apply(this, args);
+                checkFlightSearchParam();
+            };
+        });
+    })();
+</script>
+<script src="https://browser.sentry-cdn.com/10.5.0/bundle.min.js"></script>
+
+<script data-noptimize="1" data-cfasync="false" data-wpfc-render="false">
+    (function () {
+        function initializeSentry() {
+            if (typeof Sentry !== 'undefined' && Sentry.onLoad) {
+                Sentry.onLoad(function() {
+                    Sentry.init({
+                        dsn: "https://13b4638253b1b06d3a680a07c66e7b84@sentry-relay.avs.io/28",
+                          initialScope: {
+                            tags: { app: 'tp-wl' }
+                        },
+                        replaysSessionSampleRate: 0.1,
+                        replaysOnErrorSampleRate: 1.0,
+                        integrations: [
+                            Sentry.browserTracingIntegration(),
+                            Sentry.replayIntegration({
+                                maskAllText: true,
+                                blockAllMedia: true,
+                            }),
+                        ]
+                    });
+                });
+            }
+        }
+
+        window.addEventListener('load', function() {
+            initializeSentry();
+        });
+    })();
+</script>
+
+
+  <style>
+  .tpwl-cookie-banner {display: none; font-family: Inter, Arial, sans-serif; width: 670px; background-color: #1E1E1E; color: #FFFFFF; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 1000; border-radius: 24px; padding: 20px 24px; font-size: 12px; line-height: 18px; font-weight: 500; align-items: center; justify-content: center; gap: 16px; transition: all 0.3s linear;}
+  .tpwl-cookie-banner__logo {width: 54px;height: 54px;flex-shrink: 0;background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NCIgaGVpZ2h0PSI1NCIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0Q4N0IwMCIgZD0iTTMyLjYyNSA2Ljc1YTE0LjYyNSAxNC42MjUgMCAxIDAgMCAyOS4yNSAxNC42MjUgMTQuNjI1IDAgMCAwIDAtMjkuMjVaIi8+PHBhdGggZmlsbD0iI0ZGQjMwMCIgZD0iTTIxLjM3NSAxOGExNC42MjUgMTQuNjI1IDAgMSAwIDAgMjkuMjUgMTQuNjI1IDE0LjYyNSAwIDAgMCAwLTI5LjI1WiIvPjxwYXRoIGZpbGw9IiM2ODM1MjkiIGQ9Ik0xOS42ODggMjkuMjVhMi44MTIgMi44MTIgMCAxIDAgMCA1LjYyNCAyLjgxMiAyLjgxMiAwIDAgMCAwLTUuNjI0Wm0yLjI1LTYuNzVhMS42ODcgMS42ODcgMCAxIDAgMCAzLjM3NCAxLjY4NyAxLjY4NyAwIDAgMCAwLTMuMzc0Wk0yNS44NzUgMzZhMi4yNSAyLjI1IDAgMSAwIDAgNC41IDIuMjUgMi4yNSAwIDAgMCAwLTQuNVptLTEyLjkzOC0zLjM3NWExLjY4NyAxLjY4NyAwIDEgMCAwIDMuMzc0IDEuNjg3IDEuNjg3IDAgMCAwIDAtMy4zNzRabTE1Ljc1Mi0zLjM3NmExLjY4OCAxLjY4OCAwIDEgMCAwIDMuMzc1IDEuNjg4IDEuNjg4IDAgMCAwIDAtMy4zNzVaTTE4IDM5LjM3NWExLjEyNSAxLjEyNSAwIDEgMCAwIDIuMjUgMS4xMjUgMS4xMjUgMCAwIDAgMC0yLjI1WiIvPjxwYXRoIGZpbGw9IiM0QzIxMTQiIGQ9Ik0yOS4yNSAxMS4yNWEyLjI1IDIuMjUgMCAxIDAgMCA0LjUgMi4yNSAyLjI1IDAgMCAwIDAtNC41Wm02LjE4NiA1LjYyNGExLjY4OCAxLjY4OCAwIDEgMCAwIDMuMzc2IDEuNjg4IDEuNjg4IDAgMCAwIDAtMy4zNzZabTEuMTI1LTYuNzQ5YTEuNjg4IDEuNjg4IDAgMSAwIDAgMy4zNzUgMS42ODggMS42ODggMCAwIDAgMC0zLjM3NVpNNDAuNSAyMi41YTEuMTI1IDEuMTI1IDAgMSAwIDAgMi4yNSAxLjEyNSAxLjEyNSAwIDAgMCAwLTIuMjVaIi8+PC9zdmc+");}
+  .tpwl-cookie-banner__actions {flex: 1 0 140px;}
+  .tpwl-cookie-banner__base-button {width: 100%; padding: 8px 8px;transition: all 0.3s linear;display: block;text-align: center;cursor: pointer;font-weight: 600;font-size: 14px;}
+  .tpwl-cookie-banner__accept {border-radius: 200px;background-color: #F8F8F8;color: #000000;border: 0;margin-bottom: 4px;}
+  .tpwl-cookie-banner__accept:hover {background-color: #EAECF0;}
+  .tpwl-cookie-banner__link {color: #F8F8F8;flex: 1 1 60%;box-sizing:border-box;}
+
+  @media (max-width: 540px) {
+    .tpwl-cookie-banner {padding: 20px 24px;flex-direction: column;align-items: flex-start;}
+    .tpwl-cookie-banner__actions {width: 100%; display: flex;flex-direction: row;gap: 4px;flex: 0;}
+    .tpwl-cookie-banner__accept {margin-bottom: 0px;}
+  }
+
+  @media (max-width: 1175px) {
+    .tpwl-cookie-banner {width: auto;transform: none;left: 8px;right: 8px;bottom: 12px;}
+  }
+</style>
+
+<script data-noptimize="1" data-cfasync="false" data-wpfc-render="false">
+    (function () {
+      function getCookie(name) {
+        const cookieArr = document.cookie.split(';');
+        for (let i = 0; i < cookieArr.length; i++) {
+          let cookie = cookieArr[i].trim();
+          if (cookie.startsWith(name + '=')) {
+            return cookie.substring(name.length + 1);
+          }
+        }
+        return null;
+      }
+
+      // Function to set a cookie
+      function setCookie(name, value) {
+        const d = new Date();
+        d.setTime(d.getTime() + 31536000000);
+        const host = window.location.hostname.split('.');
+        document.cookie = name + '=' + value + ';expires=' + d.toUTCString() + ';path=/;domain=' + (host.length > 1 ? host.slice(-2).join('.') : window.location.hostname);
+      };
+
+      // Check if the user has accepted the cookie policy before
+      function checkCookiePolicy() {
+        const cookieBanner = document.getElementById('tpwl-cookie-banner');
+
+        if (!cookieBanner) return;
+
+        // Read the 'tpwl_cookie_accepted' cookie
+        const cookieAccepted = getCookie('tpwl_cookie_accepted');
+
+        // If cookie is not found or the value is not 'true', show the banner
+        if (cookieAccepted !== 'true') {
+          cookieBanner.style.display = 'flex';
+
+          // Handle user accepting the cookie policy
+          document.getElementById('tpwl-accept-cookie-btn').addEventListener('click', function () {
+            // Set a cookie indicating the user has accepted the policy
+            setCookie('tpwl_cookie_accepted', 'true', 365); // Cookie expires in 365 days
+
+            // Hide the banner
+            cookieBanner.style.display = 'none';
+          });
+        } else {
+          cookieBanner.style.display = 'none';
+        }
+      }
+
+      window.addEventListener('load', checkCookiePolicy);
+    })();
+  </script>
+
+  <!-- ===============================
+       GOAI Auto-Search Integration
+       =============================== -->
+  <script>
+  (function() {
+    console.log('🚀 GOAI Auto-Search: Initializing...');
+    
+    // 1. Read URL Parameters
+    const qp = new URLSearchParams(window.location.search);
+
+    const requiredParams = [
+      "origin_iata",
+      "destination_iata",
+      "depart_date"
+    ];
+
+    const autoSearchEnabled = requiredParams.every(key => qp.has(key) && qp.get(key));
+    
+    console.log('📊 Auto-Search Enabled:', autoSearchEnabled);
+    
+    if (!autoSearchEnabled) {
+      console.log('ℹ️ No Travelpayouts parameters detected. Normal user flow.');
+      return;
+    }
+
+    console.log('✅ Travelpayouts parameters detected:', {
+      origin: qp.get('origin_iata'),
+      destination: qp.get('destination_iata'),
+      depart_date: qp.get('depart_date'),
+      return_date: qp.get('return_date') || 'N/A'
+    });
+
+    // 2. Auto-Search Script
+    window.addEventListener('load', function() {
+      console.log('🔄 Starting auto-search polling...');
+      
+      let attempts = 0;
+      const maxAttempts = 40; // 40 * 300ms = 12 seconds
+      
+      const interval = setInterval(() => {
+        attempts++;
+        
+        // Try multiple selectors to find the search button
+        const searchBtn = document.querySelector('button[type="submit"]') ||
+                         document.querySelector('button[data-test-id*="search"]') ||
+                         document.querySelector('[class*="search"] button') ||
+                         document.querySelector('button[class*="submit"]');
+
+        if (searchBtn) {
+          console.log('✅ Search button found on attempt', attempts);
+          
+          // Add class to body to trigger CSS hiding
+          document.body.classList.add("goai-auto-search-active");
+          console.log('🎨 Added "goai-auto-search-active" class to body');
+          
+          // Click the search button
+          searchBtn.click();
+          console.log('🔍 Search button clicked automatically');
+          
+          clearInterval(interval);
+        } else if (attempts >= maxAttempts) {
+          console.warn('⚠️ Search button not found after', maxAttempts, 'attempts');
+          clearInterval(interval);
+        }
+      }, 300);
+    });
+  })();
+  </script>
+
+  <!-- Hide Search Card When Auto-Search is Active -->
+  <style>
+  body.goai-auto-search-active .tpwl-search-header,
+  body.goai-auto-search-active #searchHeader,
+  body.goai-auto-search-active #tpwl-search,
+  body.goai-auto-search-active .widget-search, 
+  body.goai-auto-search-active .search-form, 
+  body.goai-auto-search-active [data-test-id*="search-form"],
+  body.goai-auto-search-active [class*="SearchForm"] {
+    display: none !important;
+  }
+  </style>
+
+  <!-- ===============================
+       GOAI Search Form Remover (Shadow DOM)
+       =============================== -->
+  <script>
+  (function removeGOAISearchCard() {
+    console.log("GOAI: Injecting search form remover…");
+
+    // 🔵 Function to delete elements matching selectors
+    function deleteSearch(root) {
+      const selectors = [
+        '[data-test="search-form"]',
+        '.search-form',
+        '.search-form-wrapper',
+        '.tpwl-search-form',
+        '.tp-search-form',
+        '.search-widget',
+        'form[class*="search"]',
+        'div[class*="search"]',
+        '#search-form'
+      ];
+      selectors.forEach(sel => {
+        root.querySelectorAll(sel).forEach(el => {
+          console.log("GOAI: Removed:", sel);
+          el.remove();
+        });
+      });
+    }
+
+    // 🔵 Scan Shadow DOM recursively
+    function scanShadow(node) {
+      if (!node) return;
+      if (node.shadowRoot) {
+        deleteSearch(node.shadowRoot);
+        node.shadowRoot.childNodes.forEach(scanShadow);
+      }
+      node.childNodes.forEach(scanShadow);
+    }
+
+    // Wait for TPWL to load before starting
+    function startRemover() {
+      // 1) Apply immediately on main DOM
+      deleteSearch(document);
+      scanShadow(document);
+
+      // 2) MutationObserver for continuous hiding
+      const observer = new MutationObserver(() => {
+        deleteSearch(document);
+        scanShadow(document);
+      });
+
+      observer.observe(document, { childList: true, subtree: true });
+
+      console.log("GOAI: Search form remover active ✔️");
+    }
+
+    // Start after TPWL loads (wait for window load event)
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(startRemover, 1000); // Wait 1 second for TPWL to initialize
+      });
+    } else {
+      setTimeout(startRemover, 1000);
+    }
+  })();
+  </script>
+
+</head>
+
+<body>
+  <header class="tpwl-logo-header">
+    <div style="padding:24px 16px;font-size:22px;font-weight:600;color:#555;">
+      ✈️ GOAI Flights
+    </div>
+  </header>
+
+  <header class="tpwl-search-header" id="searchHeader">
+    <div id="tpwl-search"></div>
+  </header>
+
+  <main>
+    <div id="tpwl-tickets"></div>
+  </main>
+
+  <footer style="text-align:center;padding:24px;font-size:14px;color:#777;">
+    Travelpayouts © <span id="year"></span>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <div id="tpwl-cookie-banner" class="tpwl-cookie-banner">
+    <div class="tpwl-cookie-banner__logo"></div>
+    <div class="tpwl-cookie-banner__link">
+      We use cookies to provide you with a better service. Carry on browsing if you're happy with this, or find out more about <a href="https://www.travelpayouts.com/en/privacy-policy/" target="_blank" style="color:#F8F8F8;">Cookies</a>
+    </div>
+    <div class="tpwl-cookie-banner__actions">
+      <button id="tpwl-accept-cookie-btn" class="tpwl-cookie-banner__base-button tpwl-cookie-banner__accept">Accept</button>
+    </div>
+  </div>
+</body>
+</html>

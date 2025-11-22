@@ -1,0 +1,41 @@
+graph LR
+    subgraph "Client Layer"
+        A[GOAI Mobile App<br/>iOS/Android]
+        B[Safari Browser]
+        C[Chrome Browser]
+    end
+    
+    subgraph "Hosting Layer"
+        D[Vercel<br/>mygoai.com<br/>Auto-deploy from GitHub]
+    end
+    
+    subgraph "White Label Layer"
+        E[Travelpayouts WL<br/>flights.goaiapp.com<br/>Custom Domain]
+    end
+    
+    subgraph "Backend Services"
+        F[Travelpayouts API<br/>Flight Search Engine]
+        G[Partner Airlines APIs<br/>Real-time Pricing]
+    end
+    
+    subgraph "Data Storage"
+        H[GitHub Repository<br/>Source Code]
+        I[Travelpayouts Dashboard<br/>Configuration]
+    end
+    
+    A -->|WebBrowser.open| E
+    B --> E
+    C --> E
+    D -.->|Future: API Proxy| F
+    E -->|embed_script| F
+    F --> G
+    H -->|git push| D
+    I -->|Manual Edit| E
+    
+    style A fill:#4CAF50
+    style E fill:#2196F3
+    style F fill:#FF9800
+    style H fill:#9C27B0
+    
+    classDef future stroke-dasharray: 5 5
+    class D future

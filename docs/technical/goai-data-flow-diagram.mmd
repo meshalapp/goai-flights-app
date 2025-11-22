@@ -1,0 +1,52 @@
+graph TB
+    subgraph "GOAI Mobile App (React Native + Expo)"
+        A[User Input] --> B[Search Form]
+        B --> C{Validation}
+        C -->|Valid| D[Build URL Parameters]
+        C -->|Invalid| E[Show Error Alert]
+        D --> F[Format Query String]
+        F --> G[WebBrowser.openBrowserAsync]
+    end
+    
+    subgraph "Network Layer"
+        G --> H[HTTPS Request]
+        H --> I[https://flights.goaiapp.com?params]
+    end
+    
+    subgraph "Travelpayouts White Label (flights.goaiapp.com)"
+        I --> J[Load HTML Page]
+        J --> K[Parse URL Parameters]
+        K --> L{Parameters Present?}
+        L -->|Yes| M[GOAI Integration Script]
+        L -->|No| N[Show Search Form]
+        M --> O[Hide Search Form]
+        M --> P[Auto-fill Form Fields]
+        P --> Q[Trigger Search]
+        Q --> R[Travelpayouts API Call]
+    end
+    
+    subgraph "Travelpayouts Backend"
+        R --> S[Search Flights API]
+        S --> T[Partner Airlines APIs]
+        T --> U[Return Flight Results]
+    end
+    
+    subgraph "Results Display"
+        U --> V[Render Flight Cards]
+        V --> W{UI Enhancements Applied?}
+        W -->|Yes| X[Enhanced UI with Animations]
+        W -->|No| Y[Default UI]
+        X --> Z[User Sees Results]
+        Y --> Z
+    end
+    
+    Z --> AA{User Action}
+    AA -->|Book Flight| AB[Redirect to Airline]
+    AA -->|New Search| AC[Modify Parameters]
+    AC --> K
+    
+    style A fill:#e1f5ff
+    style Z fill:#c8e6c9
+    style AB fill:#fff9c4
+    style M fill:#ffe0b2
+    style X fill:#f8bbd0

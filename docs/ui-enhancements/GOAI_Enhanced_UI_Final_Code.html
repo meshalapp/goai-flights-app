@@ -1,0 +1,336 @@
+<!-- ========================================
+     GOAI Flights - Enhanced UI/UX
+     Professional Design Layer for Travelpayouts
+     Compatible with Safari & Chrome
+     ======================================== -->
+
+<!-- Enhanced CSS Styles -->
+<style>
+/* ========== Global Styles ========== */
+:root {
+  --goai-primary: #0066FF;
+  --goai-primary-dark: #0052CC;
+  --goai-primary-light: #3385FF;
+  --goai-secondary: #00C9A7;
+  --goai-warning: #FFB020;
+  --goai-danger: #FF3B30;
+  --goai-success: #34C759;
+  --goai-white: #FFFFFF;
+  --goai-gray-50: #F9FAFB;
+  --goai-gray-100: #F3F4F6;
+  --goai-gray-200: #E5E7EB;
+  --goai-gray-300: #D1D5DB;
+  --goai-gray-400: #9CA3AF;
+  --goai-gray-500: #6B7280;
+  --goai-gray-600: #4B5563;
+  --goai-gray-700: #374151;
+  --goai-gray-800: #1F2937;
+  --goai-gray-900: #111827;
+  --goai-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --goai-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --goai-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --goai-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --goai-radius-sm: 4px;
+  --goai-radius-md: 8px;
+  --goai-radius-lg: 12px;
+  --goai-radius-xl: 16px;
+  --goai-radius-full: 9999px;
+  --goai-space-xs: 4px;
+  --goai-space-sm: 8px;
+  --goai-space-md: 16px;
+  --goai-space-lg: 24px;
+  --goai-space-xl: 32px;
+  --goai-space-2xl: 48px;
+  --goai-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--goai-font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--goai-gray-900);
+  background-color: var(--goai-gray-50);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== Loading States ========== */
+.goai-loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+
+.goai-loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--goai-gray-200);
+  border-top-color: var(--goai-primary);
+  border-radius: var(--goai-radius-full);
+  animation: goai-spin 0.8s linear infinite;
+}
+
+@keyframes goai-spin {
+  to { transform: rotate(360deg); }
+}
+
+.goai-loading-text {
+  margin-top: var(--goai-space-md);
+  font-size: 14px;
+  color: var(--goai-gray-600);
+  font-weight: 500;
+}
+
+/* ========== Skeleton Screens ========== */
+.goai-skeleton {
+  background: linear-gradient(90deg, var(--goai-gray-200) 25%, var(--goai-gray-100) 50%, var(--goai-gray-200) 75%);
+  background-size: 200% 100%;
+  animation: goai-skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: var(--goai-radius-md);
+}
+
+@keyframes goai-skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.goai-skeleton-card {
+  height: 180px;
+  margin-bottom: var(--goai-space-md);
+}
+
+/* ========== Flight Cards Enhancement ========== */
+[class*="flight-card"],
+[class*="ticket"],
+[class*="offer"],
+[class*="result-item"] {
+  background: var(--goai-white) !important;
+  border-radius: var(--goai-radius-lg) !important;
+  box-shadow: var(--goai-shadow-md) !important;
+  padding: var(--goai-space-lg) !important;
+  margin-bottom: var(--goai-space-md) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: 1px solid var(--goai-gray-200) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+[class*="flight-card"]:hover,
+[class*="ticket"]:hover,
+[class*="offer"]:hover,
+[class*="result-item"]:hover {
+  box-shadow: var(--goai-shadow-xl) !important;
+  transform: translateY(-2px) !important;
+  border-color: var(--goai-primary-light) !important;
+}
+
+/* ========== Price Badge ========== */
+[class*="price"] {
+  background: linear-gradient(135deg, var(--goai-primary), var(--goai-primary-dark)) !important;
+  color: var(--goai-white) !important;
+  padding: var(--goai-space-sm) var(--goai-space-md) !important;
+  border-radius: var(--goai-radius-full) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3) !important;
+}
+
+/* ========== Buttons ========== */
+[class*="button"],
+[class*="btn"],
+button {
+  background: var(--goai-primary) !important;
+  color: var(--goai-white) !important;
+  border: none !important;
+  padding: 10px 24px !important;
+  border-radius: var(--goai-radius-md) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 2px 8px rgba(0, 102, 255, 0.2) !important;
+}
+
+[class*="button"]:hover,
+[class*="btn"]:hover,
+button:hover {
+  background: var(--goai-primary-dark) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3) !important;
+}
+
+/* ========== Animations ========== */
+@keyframes goai-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes goai-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.goai-animate-fade-in {
+  animation: goai-fade-in 0.5s ease-out;
+}
+
+.goai-animate-slide-up {
+  animation: goai-slide-up 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== Responsive Design ========== */
+@media (max-width: 768px) {
+  [class*="flight-card"],
+  [class*="ticket"],
+  [class*="offer"],
+  [class*="result-item"] {
+    padding: var(--goai-space-md) !important;
+  }
+  
+  [class*="price"] {
+    font-size: 18px !important;
+    padding: var(--goai-space-xs) var(--goai-space-sm) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+  
+  [class*="button"],
+  [class*="btn"],
+  button {
+    width: 100% !important;
+    padding: 12px !important;
+  }
+}
+
+/* ========== RTL Support ========== */
+[dir="rtl"] [class*="flight-card"],
+[dir="rtl"] [class*="ticket"] {
+  direction: rtl;
+}
+
+/* ========== Print Styles ========== */
+@media print {
+  [class*="flight-card"],
+  [class*="ticket"] {
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid var(--goai-gray-300) !important;
+  }
+}
+</style>
+
+<!-- Enhanced JavaScript -->
+<script>
+(function() {
+  'use strict';
+  
+  console.log('🚀 GOAI Enhanced UI: Starting...');
+  
+  var config = {
+    animationDuration: 300,
+    loadingDelay: 500
+  };
+  
+  var state = {
+    isLoading: false
+  };
+  
+  function showLoading() {
+    var overlay = document.createElement('div');
+    overlay.className = 'goai-loading-overlay';
+    overlay.innerHTML = '<div class="goai-loading-spinner"></div><div class="goai-loading-text">جاري البحث عن أفضل الرحلات...</div>';
+    document.body.appendChild(overlay);
+    state.isLoading = true;
+  }
+  
+  function hideLoading() {
+    var overlay = document.querySelector('.goai-loading-overlay');
+    if (overlay) {
+      overlay.style.opacity = '0';
+      setTimeout(function() {
+        overlay.remove();
+      }, config.animationDuration);
+    }
+    state.isLoading = false;
+  }
+  
+  function enhanceFlightCards() {
+    console.log('🎨 GOAI: Enhancing flight cards...');
+    
+    var checkInterval = setInterval(function() {
+      var cards = document.querySelectorAll('[class*="flight"], [class*="ticket"], [class*="offer"], [class*="result"]');
+      
+      if (cards.length > 0) {
+        clearInterval(checkInterval);
+        console.log('✅ GOAI: Found ' + cards.length + ' cards');
+        
+        cards.forEach(function(card, index) {
+          card.classList.add('goai-animate-slide-up');
+          card.style.animationDelay = (index * 0.05) + 's';
+          
+          card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-4px)';
+          });
+          
+          card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+          });
+        });
+        
+        hideLoading();
+      }
+    }, 100);
+    
+    setTimeout(function() {
+      clearInterval(checkInterval);
+      if (state.isLoading) {
+        console.warn('⚠️ GOAI: Timeout waiting for cards');
+        hideLoading();
+      }
+    }, 10000);
+  }
+  
+  function init() {
+    console.log('✨ GOAI: Initializing...');
+    
+    showLoading();
+    
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(enhanceFlightCards, config.loadingDelay);
+      });
+    } else {
+      setTimeout(enhanceFlightCards, config.loadingDelay);
+    }
+  }
+  
+  init();
+  
+  console.log('✅ GOAI Enhanced UI: Ready!');
+})();
+</script>
+
+<!-- End GOAI Enhanced UI -->

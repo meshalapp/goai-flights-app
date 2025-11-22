@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GOAI Flights - Clean Results</title>
+<style>
+  * {margin:0;padding:0;box-sizing:border-box}
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background:#fff;
+    overflow:hidden;
+  }
+  
+  /* إخفاء شاشة التحميل بسرعة */
+  #loading {
+    display: none !important;
+  }
+  
+  /* الإطار الرئيسي */
+  iframe {
+    width: 100%;
+    height: 100vh;
+    border: none;
+    display: block;
+  }
+  
+  /* إخفاء أي نوافذ منبثقة */
+  [class*="cookie"], [class*="consent"], [class*="modal"], [class*="popup"] {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+<iframe id="resultsFrame"></iframe>
+
+<script>
+(function(){
+  console.log("🚀 GOAI Clean Results - Ultra Mode Activated");
+  
+  // ==================== الإعدادات ====================
+  const params = new URLSearchParams(window.location.search);
+  
+  // بناء رابط Travelpayouts
+  const tpURL = new URL("https://whitelabel.travelpayouts.com");
+  const searchParams = {
+    origin_iata: params.get('origin_iata') || params.get('origin') || 'RUH',
+    destination_iata: params.get('destination_iata') || params.get('destination') || 'JED',
+    depart_date: params.get('depart_date') || params.get('date'),
+    return_date: params.get('return_date'),
+    adults: params.get('adults') || 1,
+    children: params.get('children') || 0,
+    infants: params.get('infants') || 0,
+    with_request: "true",
+    marker: "586",
+    locale: params.get('lang') || "ar",
+    currency: params.get('currency') || "SAR"
+  };
+  
+  // إزالة المعاملات الفارغة
+  Object.keys(searchParams).forEach(key => {
+    if (!searchParams[key]) delete searchParams[key];
+  });
+  
+  tpURL.search = new URLSearchParams(searchParams).toString();
+  
+  // ==================== السكربت القوي للإخفاء ====================
+  const aggressiveHideScript = `
+    (function() {
+      'use strict';
+      
+      console.log('💉 Injecting Ultimate Hide Script into iframe...');
+      
+      // قائمة شاملة للإخفاء
+      const KILL_LIST = [
+        // Cookie & Privacy
+        '[class*="cookie"]', '[id*="cookie"]',
+        '[class*="Cookie"]', '[id*="Cookie"]',
+        '[class*="consent"]', '[id*="consent"]',
+        '[class*="gdpr"]', '[class*="GDPR"]',
+        '[class*="privacy"]', '[class*="Privacy"]',
+        '.cookie-banner', '.cookie-popup', '.cookie-notice',
+        '#cookieConsent', '#cookie-banner', '#gdpr-banner',
+        
+        // Search Forms
+        '.tpwl-search-header', '#searchHeader',
+        '.tpwl-logo-header', '#tpwl-search',
+        '.tp-search-form', '.search-form',
+        '[class*="search-form"]', '[class*="SearchForm"]',
+        
+        // Headers & Navigation
+        'header', 'nav', '.header', '.navbar',
+        '[role="navigation"]', '[role="banner"]',
+        
+        // Popups & Modals
+        '[class*="modal"]', '[class*="Modal"]',
+        '[class*="popup"]', '[class*="Popup"]',
+        '[class*="overlay"]', '[class*="Overlay"]',
+        '.modal', '.popup', '.overlay',
+        '.modal-backdrop', '.modal-overlay',
+        
+        // Fixed/Absolute positioned elements
+        'div[style*="position: fixed"]',
+        'div[style*="position: absolute"][style*="z-index: 9"]',
+        
+        // Ads
+        '[class*="ad-"]', '[id*="ad-"]',
+        '.advertisement', '.banner',
+        'iframe[src*="doubleclick"]',
+        'iframe[src*="googlesyndication"]'
+      ];
+      
+      // حقن CSS قوي جداً
+      const injectKillerCSS = () => {
+        const style = document.createElement('style');
+        style.id = 'goai-killer-css';
+        style.textContent = KILL_LIST.map(sel => 
+          sel + '{ display: none !important; visibility: hidden !important; opacity: 0 !important; position: absolute !important; left: -999999px !important; pointer-events: none !important; z-index: -999999 !important; }'
+        ).join(' ');
+        
+        // قواعد إضافية
+        style.textContent += \`
+          body > div[style*="position: fixed"] { display: none !important; }
+          body > div[style*="position: absolute"][style*="z-index"] { display: none !important; }
+          body.modal-open { overflow: auto !important; }
+          .blur, [class*="blur"] { filter: none !important; }
+          #tpwl-tickets, .results { display: block !important; visibility: visible !important; z-index: 1 !important; }
+        \`;
+        
+        (document.head || document.documentElement).appendChild(style);
+      };
+      
+      // حذف مباشر من DOM
+      const destroyElements = () => {
+        KILL_LIST.forEach(selector => {
+          try {
+            document.querySelectorAll(selector).forEach(el => {
+              // للنوافذ المنبثقة، احذف الحاوية الأساسية أيضاً
+              if (selector.includes('cookie') || selector.includes('modal')) {
+                let parent = el.parentElement;
+                while (parent && parent !== document.body) {
+                  if (getComputedStyle(parent).position === 'fixed') {
+                    parent.remove();
+                    break;
+                  }
+                  parent = parent.parentElement;
+                }
+              }
+              el.remove();
+            });
+          } catch(e) {}
+        });
+        
+        // حذف بناءً على المحتوى النصي
+        document.querySelectorAll('div, p, button').forEach(el => {
+          const text = (el.textContent || '').toLowerCase();
+          if ((text.includes('cookie') || text.includes('privacy') || text.includes('accept')) &&
+              getComputedStyle(el).position === 'fixed') {
+            el.remove();
+          }
+        });
+      };
+      
+      // مراقب دائم
+      const observer = new MutationObserver(() => {
+        destroyElements();
+      });
+      
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true
+      });
+      
+      // تنفيذ متعدد المراحل
+      injectKillerCSS();
+      destroyElements();
+      
+      // تكرار للتأكد
+      [0, 100, 300, 500, 1000, 2000, 3000, 5000].forEach(delay => {
+        setTimeout(() => {
+          destroyElements();
+          injectKillerCSS();
+        }, delay);
+      });
+      
+      // إلغاء أحداث النقر على أزرار الموافقة
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+        const text = (target.textContent || '').toLowerCase();
+        if (text.includes('accept') || text.includes('agree') || text.includes('cookie')) {
+          e.preventDefault();
+          e.stopPropagation();
+          target.remove();
+        }
+      }, true);
+      
+      console.log('✅ Ultra Hide Mode Active!');
+    })();
+  `;
+  
+  // ==================== تحميل iframe مع الحقن ====================
+  const frame = document.getElementById("resultsFrame");
+  
+  // محاولة حقن السكربت في iframe
+  frame.onload = () => {
+    console.log("✅ iframe loaded, injecting scripts...");
+    
+    try {
+      // محاولة الوصول المباشر لمحتوى iframe
+      const iframeDoc = frame.contentDocument || frame.contentWindow.document;
+      
+      if (iframeDoc) {
+        // حقن السكربت مباشرة
+        const script = iframeDoc.createElement('script');
+        script.textContent = aggressiveHideScript;
+        iframeDoc.body.appendChild(script);
+        console.log("✅ Script injected directly into iframe");
+      }
+    } catch (e) {
+      console.log("⚠️ Cross-origin: Cannot inject directly, using postMessage");
+      
+      // محاولة استخدام postMessage
+      frame.contentWindow.postMessage({
+        type: 'GOAI_HIDE_SCRIPT',
+        script: aggressiveHideScript
+      }, '*');
+    }
+  };
+  
+  // تطبيق السكربت على الصفحة الحالية أيضاً
+  const applyToCurrentPage = () => {
+    const script = document.createElement('script');
+    script.textContent = aggressiveHideScript;
+    document.body.appendChild(script);
+  };
+  
+  // تحميل iframe
+  frame.src = tpURL.toString();
+  
+  // تطبيق على الصفحة الحالية
+  applyToCurrentPage();
+  
+  // مراقب عام للصفحة
+  const globalObserver = new MutationObserver((mutations) => {
+    mutations.forEach(mutation => {
+      mutation.addedNodes.forEach(node => {
+        if (node.nodeType === 1) {
+          const classList = node.className || '';
+          if (classList.includes('cookie') || classList.includes('modal')) {
+            node.remove();
+            console.log('🗑️ Removed popup from main page');
+          }
+        }
+      });
+    });
+  });
+  
+  globalObserver.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+  
+  console.log("🎯 GOAI Clean Mode: FULLY OPERATIONAL");
+})();
+</script>
+</body>
+</html>

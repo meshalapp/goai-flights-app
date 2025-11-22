@@ -1,0 +1,34 @@
+sequenceDiagram
+    participant User
+    participant GOAIApp as GOAI App
+    participant Browser
+    participant WL as flights.goaiapp.com
+    participant TP as Travelpayouts API
+    participant Airlines
+    
+    User->>GOAIApp: Enter search criteria
+    GOAIApp->>GOAIApp: Validate inputs
+    GOAIApp->>GOAIApp: Build URL with query params
+    GOAIApp->>Browser: WebBrowser.openBrowserAsync(url)
+    Browser->>WL: GET /?origin=RUH&destination=DXB&...
+    
+    WL->>WL: Load HTML + Scripts
+    WL->>WL: Parse URL parameters
+    WL->>WL: Execute GOAI Integration Script
+    WL->>WL: Hide search form (add class)
+    WL->>WL: Auto-fill form fields
+    WL->>WL: Trigger search button click
+    
+    WL->>TP: Search flights API request
+    TP->>Airlines: Query available flights
+    Airlines-->>TP: Return flight data
+    TP-->>WL: Return search results
+    
+    WL->>WL: Render flight cards
+    WL->>WL: Apply UI enhancements (if present)
+    WL-->>Browser: Display results page
+    Browser-->>User: Show flight options
+    
+    User->>Browser: Click "Book Now"
+    Browser->>Airlines: Redirect to booking page
+    Airlines-->>User: Complete booking
