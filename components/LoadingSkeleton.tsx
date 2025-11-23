@@ -3,8 +3,8 @@ import { View, StyleSheet, Animated, ViewStyle } from 'react-native';
 import { useTheme } from '@/providers/ThemeProvider';
 
 interface SkeletonProps {
-  width?: number | string;
-  height?: number | string;
+  width?: number | `${number}%` | 'auto';
+  height?: number;
   borderRadius?: number;
   style?: ViewStyle;
 }

@@ -138,6 +138,12 @@ export const translations = {
     back: 'رجوع',
     currency: 'العملة',
     selectCurrency: 'اختر العملة',
+    searchingFlights: 'جاري البحث عن الرحلات...',
+    noFlightsFound: 'لم يتم العثور على رحلات',
+    searchOnWeb: 'البحث على الويب',
+    price: 'السعر',
+    nonstop: 'بدون توقف',
+    perPerson: 'لكل شخص',
   }
 };
 

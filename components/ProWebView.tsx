@@ -113,12 +113,26 @@ export default function ProWebView({ url, bridgeConfig }: ProWebViewProps) {
         ref={webViewRef}
         source={{ uri: url }}
         style={styles.webView}
+        injectedJavaScript={`
+          (function() {
+            try {
+              if (document && document.documentElement) {
+                document.documentElement.lang = 'ar';
+                document.documentElement.dir = 'rtl';
+              }
+              if (document && document.body) {
+                document.body.dir = 'rtl';
+              }
+            } catch (e) {}
+            true;
+          })();
+        `}
         startInLoadingState
         onLoadEnd={handleLoadEnd}
         onMessage={handleMessage}
         javaScriptEnabled={true}
         domStorageEnabled={true}
-        renderLoading={() => null}
+        renderLoading={() => <View />}
       />
     </View>
   );

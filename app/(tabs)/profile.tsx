@@ -51,7 +51,7 @@ export default function ProfileScreen() {
   });
   
   const t = translations['ar']; // Force Arabic language only
-  const isRTL = user?.language === 'ar';
+  const isRTL = false;
   const isGuest = !user?.name || user?.name === '' || user?.name === 'Guest User';
 
 

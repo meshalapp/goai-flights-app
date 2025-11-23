@@ -51,7 +51,7 @@ export default function FlightResultsScreen() {
   console.log('💰 Currency from app:', actualCurrency);
 
   // Build URL with COMPLETE parameters - CTO Level (Arabic Only)
-  const finalURL = `https://flights.goaiapp.com?hide_search=1&from_app=1&locale=ar&currency=SAR&origin_iata=${origin}&destination_iata=${destination}&depart_date=${date}&return_date=${returnDate || ""}&adults=${adults}&children=0&infants=0&trip_class=0`;
+  const finalURL = `https://flights.goaiapp.com?hide_search=1&from_app=1&lang=ar&locale=ar&language=ar&currency=SAR&origin_iata=${origin}&destination_iata=${destination}&depart_date=${date}&return_date=${returnDate || ""}&adults=${adults}&children=0&infants=0&trip_class=0`;
 
   console.log('🚀 Final URL:', finalURL);
   console.log('✅ URL params: locale=' + actualLocale + ', currency=' + actualCurrency);
@@ -218,7 +218,7 @@ export default function FlightResultsScreen() {
         locale: 'ar',
         currency: 'SAR',
         hideSearchCard: true,
-        direction: 'rtl'
+        direction: 'ltr'
       }));
       
       console.log('✅ GOAI WL Arabic Integration Complete');

@@ -78,7 +78,7 @@ export default function SmartFlightWebView({ searchParams, onClose }: SmartFligh
     console.log('🔗 Search URL:', fullURL);
     console.log('🔗 Alternative URL:', alternativeURL);
     
-    // For now, use a simple redirect to Aviasales with proper parameters
+    // For now, use a simple redirect to Aviasales/Travelpayouts with enforced AR/SAR
     const params = new URLSearchParams({
       origin_iata: origin,
       destination_iata: destination,
@@ -88,9 +88,11 @@ export default function SmartFlightWebView({ searchParams, onClose }: SmartFligh
       children: searchParams.children.toString(),
       infants: searchParams.infants.toString(),
       trip_class: '0', // economy
-      locale: user?.language === 'ar' ? 'ar' : 'en',
+      lang: 'ar',
+      locale: 'ar',
+      language: 'ar',
       one_way: searchParams.returnDate ? 'false' : 'true',
-      currency: currency || 'SAR'
+      currency: 'SAR'
     });
     
     // Use the Travelpayouts flights search with marker
@@ -215,8 +217,10 @@ export default function SmartFlightWebView({ searchParams, onClose }: SmartFligh
     ].join('/');
     
     const params = new URLSearchParams({
-      lang: user?.language || 'ar',
-      currency: currency || 'SAR',
+      lang: 'ar',
+      locale: 'ar',
+      language: 'ar',
+      currency: 'SAR',
       theme: 'light', // Can be made dynamic based on app theme
       with_request: '1',
       hide_form: 'true',
@@ -246,10 +250,21 @@ export default function SmartFlightWebView({ searchParams, onClose }: SmartFligh
     (function() {
       console.log('🚀 GOAI WebView Enhanced Injection v8.0');
       
+      try {
+        if (document && document.documentElement) {
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+        }
+        if (document && document.body) {
+          document.body.dir = 'rtl';
+          document.body.style.direction = 'rtl';
+        }
+      } catch (e) {}
+      
       // Force configuration
       window.GOAI_CONFIG = {
-        lang: '${user?.language || 'ar'}',
-        currency: '${currency || 'SAR'}',
+        lang: 'ar',
+        currency: 'SAR',
         hideForm: true,
         version: 'v8.0'
       };
@@ -258,8 +273,8 @@ export default function SmartFlightWebView({ searchParams, onClose }: SmartFligh
       window.GOAI_APP = {
         isWebView: true,
         platform: '${Platform.OS}',
-        language: '${user?.language || 'ar'}',
-        currency: '${currency || 'SAR'}'
+        language: 'ar',
+        currency: 'SAR'
       };
       
       // Hide search form more efficiently
@@ -510,8 +525,8 @@ export default function SmartFlightWebView({ searchParams, onClose }: SmartFligh
         injectedJavaScript={injectedJavaScript}
         injectedJavaScriptBeforeContentLoaded={`
           window.GOAI_PRELOAD = {
-            lang: '${user?.language || 'ar'}',
-            currency: '${currency || 'SAR'}'
+            lang: 'ar',
+            currency: 'SAR'
           };
           true;
         `}

@@ -66,10 +66,12 @@ export const ProfessionalFlightSearch: React.FC<ProfessionalFlightSearchProps> =
       tripType,
     ].join('/');
 
-    // Build query parameters
+    // Build query parameters (force Arabic + SAR)
     const params = new URLSearchParams({
-      lang: user?.language || 'ar',
-      currency: currency || 'SAR',
+      lang: 'ar',
+      locale: 'ar',
+      language: 'ar',
+      currency: 'SAR',
       theme: 'light',
       with_request: '1',
       hide_form: 'true',
@@ -82,7 +84,24 @@ export const ProfessionalFlightSearch: React.FC<ProfessionalFlightSearchProps> =
 
     console.log('🔗 Search URL:', url);
     return url;
-  }, [searchParams, user, currency]);
+  }, [searchParams]);
+
+  // Inject JavaScript to force Arabic RTL
+  const injectedJavaScript = `
+    (function() {
+      try {
+        if (document && document.documentElement) {
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+        }
+        if (document && document.body) {
+          document.body.dir = 'rtl';
+          document.body.style.direction = 'rtl';
+        }
+      } catch (e) {}
+      true;
+    })();
+  `;
 
   // Handle WebView messages
   const handleMessage = useCallback((event: any) => {
@@ -99,41 +118,39 @@ export const ProfessionalFlightSearch: React.FC<ProfessionalFlightSearchProps> =
           setError(true);
           setLoading(false);
           Alert.alert(
-            user?.language === 'ar' ? 'خطأ' : 'Error',
-            data.message || (user?.language === 'ar' ? 'حدث خطأ أثناء البحث' : 'An error occurred')
+            'خطأ',
+            data.message || 'حدث خطأ أثناء البحث',
           );
           break;
       }
     } catch (e) {
       console.warn('Failed to parse message:', e);
     }
-  }, [user]);
+  }, []);
 
   // Handle errors
   const handleError = useCallback(() => {
     setError(true);
     setLoading(false);
     Alert.alert(
-      user?.language === 'ar' ? 'خطأ في الاتصال' : 'Connection Error',
-      user?.language === 'ar' ? 
-        'تعذر تحميل نتائج البحث. تحقق من اتصالك بالإنترنت.' : 
-        'Failed to load search results. Check your internet connection.',
+      'خطأ في الاتصال',
+      'تعذر تحميل نتائج البحث. تحقق من اتصالك بالإنترنت.',
       [
         {
-          text: user?.language === 'ar' ? 'إعادة المحاولة' : 'Retry',
+          text: 'إعادة المحاولة',
           onPress: () => {
             setError(false);
             setLoading(true);
           },
         },
         {
-          text: user?.language === 'ar' ? 'إلغاء' : 'Cancel',
+          text: 'إلغاء',
           onPress: onClose,
           style: 'cancel',
         },
       ]
     );
-  }, [user, onClose]);
+  }, [onClose]);
 
   return (
     <Modal
@@ -159,7 +176,7 @@ export const ProfessionalFlightSearch: React.FC<ProfessionalFlightSearchProps> =
           <View style={[styles.loadingOverlay, { backgroundColor: colors.background }]}>
             <ActivityIndicator size="large" color={colors.primary} />
             <Text style={[styles.loadingText, { color: colors.text }]}>
-              {user?.language === 'ar' ? 'جاري البحث عن أفضل الرحلات...' : 'Searching for the best flights...'}
+              جاري البحث عن أفضل الرحلات...
             </Text>
           </View>
         )}
@@ -168,6 +185,8 @@ export const ProfessionalFlightSearch: React.FC<ProfessionalFlightSearchProps> =
         {!error && (
           <WebView
             source={{ uri: buildSearchUrl() }}
+            injectedJavaScriptBeforeContentLoaded={injectedJavaScript}
+            injectedJavaScript={injectedJavaScript}
             onMessage={handleMessage}
             onLoadStart={() => setLoading(true)}
             onLoadEnd={() => {

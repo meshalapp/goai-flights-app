@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
   View,
   StyleSheet,
@@ -32,6 +32,21 @@ export default function ProSearchResults({ url }: ProSearchResultsProps) {
   const slideAnim = useRef(new Animated.Value(height)).current;
   const scaleAnim = useRef(new Animated.Value(0.9)).current;
   const progressAnim = useRef(new Animated.Value(0)).current;
+
+  const normalizedUrl = useMemo(() => {
+    try {
+      const urlObj = new URL(url);
+      const params = urlObj.searchParams;
+      params.set('lang', 'ar');
+      params.set('locale', 'ar');
+      params.set('language', 'ar');
+      params.set('currency', 'SAR');
+      urlObj.search = params.toString();
+      return urlObj.toString();
+    } catch (e) {
+      return url;
+    }
+  }, [url]);
 
   useEffect(() => {
     // Entrance animation
@@ -116,6 +131,17 @@ export default function ProSearchResults({ url }: ProSearchResultsProps) {
     (function() {
       'use strict';
       console.log('🎯 GOAI Results-Only Mode + Ad Blocker: Initializing...');
+      
+      try {
+        if (document && document.documentElement) {
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+        }
+        if (document && document.body) {
+          document.body.dir = 'rtl';
+          document.body.style.direction = 'rtl';
+        }
+      } catch (e) {}
       
       // Strategy 1: Immediate Hide on Load (Search Bar + Ads)
       const hideSearchImmediately = () => {
@@ -458,7 +484,7 @@ export default function ProSearchResults({ url }: ProSearchResultsProps) {
       >
         {!hasError ? (
           <WebView
-            source={{ uri: url }}
+            source={{ uri: normalizedUrl }}
             style={styles.webView}
             onLoadStart={handleLoadStart}
             onLoadProgress={handleLoadProgress}

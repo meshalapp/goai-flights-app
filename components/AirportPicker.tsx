@@ -109,14 +109,13 @@ export default function AirportPicker({
 
   const renderAirportItem = useCallback(
     ({ item }: { item: Airport }) => {
-      const isArabic = user?.language === 'ar';
       const cityName = isArabic && item.cityAr ? item.cityAr : item.city;
       const airportName = isArabic && item.nameAr ? item.nameAr : item.name;
       const countryName = isArabic && item.countryAr ? item.countryAr : item.country;
 
       return (
         <TouchableOpacity
-          style={[styles.airportItem, { borderBottomColor: colors.separator }, isArabic && { flexDirection: 'row-reverse' }]}
+          style={[styles.airportItem, { borderBottomColor: colors.separator }]}
           onPress={() => handleSelectAirport(item)}
           activeOpacity={0.7}
           accessibilityRole="button"
@@ -125,23 +124,25 @@ export default function AirportPicker({
           <View style={[styles.airportIconContainer, { backgroundColor: colors.primary + '15' }]}>
             <Plane size={20} color={colors.primary} />
           </View>
-          <View style={[styles.airportInfo, isArabic && { alignItems: 'flex-end' }]}>
-            <Text style={[
-              styles.airportCity, 
-              { 
-                color: colors.text,
-                writingDirection: isArabic ? 'rtl' : 'ltr',
-                textAlign: isArabic ? 'right' : 'left'
-              }
-            ]}>{cityName}</Text>
-            <Text style={[
-              styles.airportDetails, 
-              { 
-                color: colors.secondaryText,
-                writingDirection: isArabic ? 'rtl' : 'ltr',
-                textAlign: isArabic ? 'right' : 'left'
-              }
-            ]}>
+          <View style={styles.airportInfo}>
+            <Text
+              style={[
+                styles.airportCity,
+                {
+                  color: colors.text,
+                },
+              ]}
+            >
+              {cityName}
+            </Text>
+            <Text
+              style={[
+                styles.airportDetails,
+                {
+                  color: colors.secondaryText,
+                },
+              ]}
+            >
               {airportName} • {countryName}
             </Text>
           </View>
@@ -170,21 +171,21 @@ export default function AirportPicker({
         <View style={styles.pickerContent}>
           <MapPin size={20} color={value ? colors.primary : colors.secondaryText} />
           <View style={styles.pickerTextContainer}>
-            <Text style={[
-              styles.pickerLabel, 
-              { 
-                color: colors.secondaryText,
-                writingDirection: isArabic ? 'rtl' : 'ltr',
-                textAlign: isArabic ? 'right' : 'left'
-              }
-            ]}>{label}</Text>
+            <Text
+              style={[
+                styles.pickerLabel,
+                {
+                  color: colors.secondaryText,
+                },
+              ]}
+            >
+              {label}
+            </Text>
             <Text
               style={[
                 styles.pickerValue,
                 { 
                   color: value ? colors.text : colors.placeholder,
-                  writingDirection: isArabic ? 'rtl' : 'ltr',
-                  textAlign: isArabic ? 'right' : 'left'
                 },
               ]}
               numberOfLines={1}
@@ -229,15 +230,17 @@ export default function AirportPicker({
           >
             <View style={styles.modalHeader}>
               <View style={styles.modalHandleBar} />
-              <View style={[styles.modalHeaderContent, isArabic && { flexDirection: 'row-reverse' }]}>
-                <Text style={[
-                  styles.modalTitle, 
-                  { 
-                    color: colors.text,
-                    writingDirection: isArabic ? 'rtl' : 'ltr',
-                    textAlign: isArabic ? 'right' : 'left'
-                  }
-                ]}>{label}</Text>
+              <View style={styles.modalHeaderContent}>
+                <Text
+                  style={[
+                    styles.modalTitle,
+                    {
+                      color: colors.text,
+                    },
+                  ]}
+                >
+                  {label}
+                </Text>
                 <TouchableOpacity
                   onPress={closeModal}
                   style={[styles.closeButton, { backgroundColor: colors.secondaryBackground }]}
@@ -288,15 +291,33 @@ export default function AirportPicker({
               ) : (
                 <View style={styles.emptyState}>
                   <Plane size={48} color={colors.secondaryText} opacity={0.3} />
-                  <Text style={[styles.emptyStateText, { color: colors.secondaryText }]}>
-                    {t.noAirportsFound}
+                  <Text
+                    style={[
+                      styles.emptyStateText,
+                      { color: colors.secondaryText },
+                    ]}
+                  >
+                    لا توجد نتائج
+                  </Text>
+                  <Text
+                    style={[
+                      styles.emptyStateText,
+                      { color: colors.placeholder },
+                    ]}
+                  >
+                    جرّب البحث بطريقة مختلفة
                   </Text>
                 </View>
               )
             ) : (
               <View style={styles.emptyState}>
                 <Plane size={48} color={colors.secondaryText} opacity={0.3} />
-                <Text style={[styles.emptyStateText, { color: colors.secondaryText }]}>
+                <Text
+                  style={[
+                    styles.emptyStateText,
+                    { color: colors.secondaryText },
+                  ]}
+                >
                   {t.startTypingSearch}
                 </Text>
               </View>
@@ -390,6 +411,7 @@ const styles = StyleSheet.create({
   searchInput: {
     ...typography.body,
     flex: 1,
+    textAlign: 'left',
   },
   clearButton: {
     padding: spacing.xs,

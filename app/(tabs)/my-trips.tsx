@@ -25,7 +25,7 @@ export default function MyTripsScreen() {
   const insets = useSafeAreaInsets();
   
   const t = translations['ar']; // Force Arabic language only
-  const isRTL = user?.language === 'ar';
+  const isRTL = false;
 
   const upcomingTrips = bookings.filter((b) => b.status === 'upcoming');
   const pastTrips = bookings.filter((b) => b.status === 'completed');
@@ -38,7 +38,14 @@ export default function MyTripsScreen() {
   };
 
   const renderTripCard = (booking: typeof bookings[0]) => {
-    const flight = booking.flight;
+    const flight = booking.flight ?? {
+      from: booking.origin,
+      to: booking.destination,
+      departure: booking.departureDate,
+      arrival: booking.returnDate || booking.departureDate,
+      airline: '',
+      flightNumber: '',
+    };
     const isUpcoming = booking.status === 'upcoming';
 
     return (

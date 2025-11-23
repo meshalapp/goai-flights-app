@@ -10,9 +10,19 @@ export interface SearchParams {
   tripType?: 'one-way' | 'round-trip';
 }
 
+export interface FlightSummary {
+  from: string;
+  to: string;
+  departure: string;
+  arrival: string;
+  airline: string;
+  flightNumber: string;
+  duration?: string;
+}
+
 export interface Booking {
   id: string;
-  status: 'confirmed' | 'cancelled' | 'pending';
+  status: 'confirmed' | 'cancelled' | 'pending' | 'upcoming' | 'completed';
   origin: string;
   destination: string;
   departureDate: string;
@@ -23,6 +33,8 @@ export interface Booking {
     infants: number;
   };
   createdAt: string;
+  flight?: FlightSummary;
+  confirmationCode?: string;
 }
 
 export type WebViewMessageType =

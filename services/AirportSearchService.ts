@@ -2,7 +2,7 @@
 // Created by Independent Engineer for GOAI Flights
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Airport } from '@/types';
+import type { Airport } from '@/constants/airports';
 
 export class AirportSearchService {
   private static instance: AirportSearchService;
@@ -119,8 +119,8 @@ export class AirportSearchService {
         name: 'Dubai International Airport',
         nameAr: 'مطار دبي الدولي',
         country: 'UAE',
-        lat: 25.2532,
-        lng: 55.3657
+        latitude: 25.2532,
+        longitude: 55.3657
       },
       {
         code: 'RUH',
@@ -129,8 +129,8 @@ export class AirportSearchService {
         name: 'King Khalid International',
         nameAr: 'مطار الملك خالد الدولي',
         country: 'Saudi Arabia',
-        lat: 24.9576,
-        lng: 46.6988
+        latitude: 24.9576,
+        longitude: 46.6988
       },
       {
         code: 'JED',
@@ -139,8 +139,8 @@ export class AirportSearchService {
         name: 'King Abdulaziz International',
         nameAr: 'مطار الملك عبدالعزيز',
         country: 'Saudi Arabia',
-        lat: 21.6796,
-        lng: 39.1565
+        latitude: 21.6796,
+        longitude: 39.1565
       },
       {
         code: 'CAI',
@@ -149,8 +149,8 @@ export class AirportSearchService {
         name: 'Cairo International Airport',
         nameAr: 'مطار القاهرة الدولي',
         country: 'Egypt',
-        lat: 30.1219,
-        lng: 31.4056
+        latitude: 30.1219,
+        longitude: 31.4056
       },
       {
         code: 'IST',
@@ -159,8 +159,8 @@ export class AirportSearchService {
         name: 'Istanbul Airport',
         nameAr: 'مطار اسطنبول',
         country: 'Turkey',
-        lat: 41.2619,
-        lng: 28.7419
+        latitude: 41.2619,
+        longitude: 28.7419
       }
     ];
   }

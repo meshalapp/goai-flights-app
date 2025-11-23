@@ -26,7 +26,7 @@ export default function TripDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   
   const t = translations['ar']; // Force Arabic language only
-  const isRTL = user?.language === 'ar';
+  const isRTL = false;
 
   const booking = bookings.find((b) => b.id === id);
 
@@ -56,7 +56,14 @@ export default function TripDetailsScreen() {
     );
   }
 
-  const flight = booking.flight;
+  const flight = booking.flight ?? {
+    from: booking.origin,
+    to: booking.destination,
+    departure: booking.departureDate,
+    arrival: booking.returnDate || booking.departureDate,
+    airline: '',
+    flightNumber: '',
+  };
 
   const handleShare = () => {
     if (Platform.OS !== 'web') {

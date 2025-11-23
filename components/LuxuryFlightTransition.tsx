@@ -37,10 +37,10 @@ function buildHTMLContent(url: string): string {
     const urlObj = new URL(cleanUrl);
     const params = urlObj.searchParams;
     
-    const lang = params.get('lang') || 'en';
-    const currency = params.get('currency') || 'USD';
+    const lang = 'ar';
+    const currency = 'SAR';
     const theme = params.get('theme') || 'light';
-    const isRTL = ['ar', 'he', 'fa', 'ur'].includes(lang);
+    const isRTL = true;
     
     const originIata = params.get('origin_iata') || '';
     const destinationIata = params.get('destination_iata') || '';
@@ -161,6 +161,17 @@ function buildHTMLContent(url: string): string {
 (function() {
   'use strict';
   console.log('🚀 GOAI Flights - Professional Integration v3.0');
+  
+  try {
+    if (document && document.documentElement) {
+      document.documentElement.lang = 'ar';
+      document.documentElement.dir = 'rtl';
+    }
+    if (document && document.body) {
+      document.body.dir = 'rtl';
+      document.body.style.direction = 'rtl';
+    }
+  } catch (e) {}
   
   const config = {
     lang: '${lang}',

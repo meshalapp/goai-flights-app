@@ -64,7 +64,7 @@ export default function SearchResultsScreen() {
       <View style={{ height: 90 }} />
       <WebView
         ref={webViewRef}
-        source={{ uri: finalUrl || 'https://flights.goaiapp.com' }}
+        source={{ uri: finalUrl || 'https://flights.goaiapp.com/?lang=ar&locale=ar&language=ar&currency=SAR' }}
         style={styles.webview}
         originWhitelist={['*']}
         mixedContentMode="always"
@@ -73,6 +73,20 @@ export default function SearchResultsScreen() {
         domStorageEnabled
         startInLoadingState
         scalesPageToFit
+        injectedJavaScript={`
+          (function() {
+            try {
+              if (document && document.documentElement) {
+                document.documentElement.lang = 'ar';
+                document.documentElement.dir = 'rtl';
+              }
+              if (document && document.body) {
+                document.body.dir = 'rtl';
+              }
+            } catch (e) {}
+            true;
+          })();
+        `}
         onNavigationStateChange={handleNavigationStateChange}
         contentInsetAdjustmentBehavior="never"
       />

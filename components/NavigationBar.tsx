@@ -42,7 +42,7 @@ export default function NavigationBar({ url, onClose }: NavigationBarProps) {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
       }
 
-      const shareUrl = url || 'https://flights.goaiapp.com';
+      const shareUrl = url || 'https://flights.goaiapp.com/?lang=ar&locale=ar&language=ar&currency=SAR';
       const isArabic = user?.language === 'ar';
       const result = await Share.share({
         message: isArabic 

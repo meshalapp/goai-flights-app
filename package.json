@@ -6,7 +6,9 @@
     "start": "bunx rork start -p ns3py4lq5vl2r7ofs8w6e --tunnel",
     "start-web": "bunx rork start -p ns3py4lq5vl2r7ofs8w6e --web --tunnel",
     "start-web-dev": "DEBUG=expo* bunx rork start -p ns3py4lq5vl2r7ofs8w6e --web --tunnel",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "android": "expo run:android",
+    "ios": "expo run:ios"
   },
   "dependencies": {
     "@ai-sdk/react": "^2.0.86",
@@ -37,7 +39,7 @@
     "expo-updates": "~29.0.12",
     "expo-web-browser": "^15.0.8",
     "i18next": "^25.6.2",
-    "lucide-react-native": "^0.475.0",
+    "lucide-react-native": "^0.554.0",
     "nativewind": "^4.1.23",
     "react": "19.1.0",
     "react-dom": "19.1.0",
@@ -49,7 +51,7 @@
     "react-native-svg": "15.12.1",
     "react-native-web": "^0.21.0",
     "react-native-webview": "13.15.0",
-    "zod": "^4.1.12",
+    "zod": "3.25.76",
     "zustand": "^5.0.2"
   },
   "devDependencies": {

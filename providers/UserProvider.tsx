@@ -30,18 +30,13 @@ export const [UserProvider, useUser] = createContextHook(() => {
         const userData = JSON.parse(stored);
         setUser(userData);
         
-        // Force Arabic language and RTL
+        // Force Arabic language but keep layout LTR
         userData.language = 'ar';
-        const isRTL = true;
-        // Force RTL for Arabic
         if (Platform.OS === 'web') {
           if (typeof document !== 'undefined') {
-            document.documentElement.setAttribute('dir', 'rtl');
-            document.documentElement.style.direction = 'rtl';
+            document.documentElement.setAttribute('dir', 'ltr');
+            document.documentElement.style.direction = 'ltr';
           }
-        } else {
-          I18nManager.allowRTL(true);
-          I18nManager.forceRTL(true);
         }
       } else {
         // Set default guest user with Arabic language
@@ -53,15 +48,11 @@ export const [UserProvider, useUser] = createContextHook(() => {
         setUser(defaultUser);
         await AsyncStorage.setItem(USER_STORAGE_KEY, JSON.stringify(defaultUser));
         
-        // Force RTL for Arabic
         if (Platform.OS === 'web') {
           if (typeof document !== 'undefined') {
-            document.documentElement.setAttribute('dir', 'rtl');
-            document.documentElement.style.direction = 'rtl';
+            document.documentElement.setAttribute('dir', 'ltr');
+            document.documentElement.style.direction = 'ltr';
           }
-        } else {
-          I18nManager.allowRTL(true);
-          I18nManager.forceRTL(true);
         }
       }
     } catch (error) {
@@ -76,18 +67,14 @@ export const [UserProvider, useUser] = createContextHook(() => {
     try {
       await AsyncStorage.setItem(USER_STORAGE_KEY, JSON.stringify(updatedUser));
       
-      // Force Arabic language for any updates
+      // Force Arabic language for any updates while keeping layout LTR
       updatedUser.language = 'ar';
       
-      // Always ensure RTL is enabled
       if (Platform.OS === 'web') {
         if (typeof document !== 'undefined') {
-          document.documentElement.setAttribute('dir', 'rtl');
-          document.documentElement.style.direction = 'rtl';
+          document.documentElement.setAttribute('dir', 'ltr');
+          document.documentElement.style.direction = 'ltr';
         }
-      } else {
-        I18nManager.allowRTL(true);
-        I18nManager.forceRTL(true);
       }
       
       setUser(updatedUser);

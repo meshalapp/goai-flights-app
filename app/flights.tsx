@@ -52,7 +52,7 @@ export default function GoaiFlightWidget() {
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const spinnerAnim = useRef(new Animated.Value(0)).current;
 
-  const isRTL = true; // Always RTL for Arabic
+  const isRTL = false; // Force LTR layout
   const language = 'ar'; // Force Arabic language only
 
   useEffect(() => {
@@ -80,6 +80,8 @@ export default function GoaiFlightWidget() {
     const queryParams = new URLSearchParams({
       hide_search: '1',
       from_app: '1',
+      lang: 'ar', // Force Arabic language in URL
+      language: 'ar', // Explicit language param
       locale: 'ar', // Force Arabic only
       currency: 'SAR', // Force SAR currency
       origin: params.origin || 'RUH',
@@ -117,12 +119,23 @@ export default function GoaiFlightWidget() {
     (function() {
       console.log('🚀 GOAI Flight Widget - Apple-Grade Solution v6.0');
       
+      try {
+        if (document && document.documentElement) {
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+        }
+        if (document && document.body) {
+          document.body.dir = 'rtl';
+          document.body.style.direction = 'rtl';
+        }
+      } catch (e) {}
+
       window.GOAI_WIDGET_CONFIG = {
         isEmbedded: true,
         platform: '${Platform.OS}',
-        language: '${language}',
-        currency: '${currency}',
-        rtl: ${isRTL}
+        language: 'ar',
+        currency: 'SAR',
+        rtl: true
       };
 
       // ======= حل Apple الاحترافي - استهداف مباشر للعناصر =======

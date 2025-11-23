@@ -61,7 +61,7 @@ export default function FlightSearchResults({ searchParams, onClose }: FlightSea
   const { user } = useUser();
   const { currency } = useBookings();
   const t = translations['ar']; // Force Arabic language only
-  const isRTL = user?.language === 'ar';
+  const isRTL = false;
   
   const [results, setResults] = useState<FlightResult[]>([]);
   const [loading, setLoading] = useState(true);
@@ -173,7 +173,7 @@ export default function FlightSearchResults({ searchParams, onClose }: FlightSea
       searchParams.cabinClass === 'business' ? '1' : '0',
     ].join('/');
     
-    return `https://flights.goaiapp.com#${hash}?lang=${user?.language}&currency=${currency}`;
+    return `https://flights.goaiapp.com#${hash}?lang=ar&locale=ar&language=ar&currency=SAR`;
   };
 
   useEffect(() => {

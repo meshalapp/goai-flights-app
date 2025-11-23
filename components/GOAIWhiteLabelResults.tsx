@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
   View,
   StyleSheet,
@@ -28,6 +28,21 @@ export default function GOAIWhiteLabelResults({ url }: GOAIWhiteLabelResultsProp
   const [hasError, setHasError] = useState(false);
   const [progress, setProgress] = useState(0);
   const [resultsDetected, setResultsDetected] = useState(false);
+ 
+  const normalizedUrl = useMemo(() => {
+    try {
+      const urlObj = new URL(url);
+      const params = urlObj.searchParams;
+      params.set('lang', 'ar');
+      params.set('locale', 'ar');
+      params.set('language', 'ar');
+      params.set('currency', 'SAR');
+      urlObj.search = params.toString();
+      return urlObj.toString();
+    } catch (e) {
+      return url;
+    }
+  }, [url]);
   
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(height)).current;
@@ -57,6 +72,17 @@ export default function GOAIWhiteLabelResults({ url }: GOAIWhiteLabelResultsProp
     (function() {
       'use strict';
       console.log('🚀 GOAI White Label Results Mode: Initialized');
+      
+      try {
+        if (document && document.documentElement) {
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+        }
+        if (document && document.body) {
+          document.body.dir = 'rtl';
+          document.body.style.direction = 'rtl';
+        }
+      } catch (e) {}
       
       // Prevent scroll to top (iOS bounce effect)
       document.addEventListener('touchmove', function(e) {
@@ -400,7 +426,7 @@ export default function GOAIWhiteLabelResults({ url }: GOAIWhiteLabelResultsProp
         {!hasError ? (
           <WebView
             ref={webViewRef}
-            source={{ uri: url }}
+            source={{ uri: normalizedUrl }}
             style={styles.webView}
             onLoadStart={handleLoadStart}
             onLoadProgress={handleLoadProgress}

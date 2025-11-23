@@ -81,6 +81,7 @@ export default function HomeScreen() {
   
   const t = translations['ar']; // Force Arabic language only
   const isRTL = user?.language === 'ar';
+  const isNative = Platform.OS === 'ios' || Platform.OS === 'android';
   
   const [from, setFrom] = useState<Airport | null>(null);
   const [to, setTo] = useState<Airport | null>(null);
@@ -269,7 +270,7 @@ export default function HomeScreen() {
 
   const handleSearch = async () => {
     // Haptic feedback
-    if (Platform.OS !== 'web') {
+    if (isNative) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     }
 
@@ -325,7 +326,7 @@ export default function HomeScreen() {
   };
 
   const selectFromAirport = (airport: Airport) => {
-    if (Platform.OS !== 'web') {
+    if (isNative) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     }
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
@@ -385,7 +386,7 @@ export default function HomeScreen() {
   };
 
   const handleUseMyLocation = async () => {
-    if (Platform.OS !== 'web') {
+    if (isNative) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     }
 
@@ -464,7 +465,7 @@ export default function HomeScreen() {
 
       if (nearestAirport) {
         setFrom(nearestAirport);
-        if (Platform.OS !== 'web') {
+        if (isNative) {
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
         }
       } else {
@@ -491,7 +492,7 @@ export default function HomeScreen() {
 
 
   const selectToAirport = (airport: Airport) => {
-    if (Platform.OS !== 'web') {
+    if (isNative) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     }
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
@@ -501,7 +502,7 @@ export default function HomeScreen() {
   };
 
   const swapAirports = () => {
-    if (Platform.OS !== 'web') {
+    if (isNative) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     }
     
@@ -1059,7 +1060,7 @@ export default function HomeScreen() {
             style={StyleSheet.absoluteFill}
             onPress={() => setShowLocationPermissionModal(false)}
           />
-          <View style={[styles.permissionModalContent, { backgroundColor: colors.background }, shadows.xxl]}>
+          <View style={[styles.permissionModalContent, { backgroundColor: colors.background }, shadows.xl]}>
             <View style={styles.permissionIconContainer}>
               <View style={[styles.permissionIconCircle, { backgroundColor: colors.primary + '15' }]}>
                 <Navigation size={48} color={colors.primary} strokeWidth={2} />
@@ -1118,7 +1119,7 @@ export default function HomeScreen() {
                       
                       if (nearestAirport) {
                         setFrom(nearestAirport);
-                        if (Platform.OS !== 'web') {
+                        if (isNative) {
                           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
                         }
                       } else {

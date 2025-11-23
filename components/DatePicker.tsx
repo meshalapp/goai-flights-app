@@ -167,7 +167,7 @@ export default function DatePicker({
     outputRange: [0, 1],
   });
 
-  const isRTL = user?.language === 'ar';
+  const isRTL = false;
   const locale = 'ar'; // Force Arabic language only
   const weekDays = isRTL 
     ? ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']

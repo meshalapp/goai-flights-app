@@ -33,7 +33,7 @@ export default function CurrencyPicker() {
   const modalSlideAnim = useRef(new Animated.Value(0)).current;
 
   const t = translations['ar']; // Force Arabic language only
-  const isRTL = user?.language === 'ar';
+  const isRTL = false;
 
   console.log('💰 CurrencyPicker - currency:', currency);
   const selectedCurrency = findCurrencyByCode(currency);

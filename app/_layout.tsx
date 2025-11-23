@@ -14,6 +14,9 @@ import { ToastProvider } from "@/components/ToastProvider";
 import useSmartNavigation from "@/hooks/useSmartNavigation";
 import "@/src/i18n"; // Initialize i18n
 
+I18nManager.allowRTL(false);
+I18nManager.forceRTL(false);
+
 SplashScreen.preventAutoHideAsync();
 
 const queryClient = new QueryClient();
@@ -120,9 +123,6 @@ function RootLayoutNav() {
 export default function RootLayout() {
   useEffect(() => {
     // Force RTL for Arabic
-    I18nManager.allowRTL(true);
-    I18nManager.forceRTL(true);
-    
     SplashScreen.hideAsync();
   }, []);
 

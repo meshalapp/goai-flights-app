@@ -204,8 +204,10 @@ export class WebViewBridge {
 
 export function buildTravelpayoutsURL(config: TravelpayoutsConfig): string {
   const params = new URLSearchParams({
-    lang: config.locale,
-    currency: config.currency,
+    lang: 'ar',
+    locale: 'ar',
+    language: 'ar',
+    currency: 'SAR',
     theme: config.theme,
     origin_iata: config.originIata,
     destination_iata: config.destinationIata,

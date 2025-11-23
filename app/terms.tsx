@@ -11,7 +11,7 @@ export default function TermsScreen() {
   const { colors } = useTheme();
   const { user } = useUser();
   const t = translations['ar']; // Force Arabic language only
-  const isRTL = user?.language === 'ar';
+  const isRTL = false;
 
   const handleEmail = () => {
     Linking.openURL('mailto:api@goaiapp.com');

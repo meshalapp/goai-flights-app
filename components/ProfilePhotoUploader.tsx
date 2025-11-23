@@ -19,7 +19,7 @@ export default function ProfilePhotoUploader({ size = 100, editable = true }: Pr
   const { user, updateUser } = useUser();
   const [isLoading, setIsLoading] = useState(false);
   const t = translations['ar']; // Force Arabic language only
-  const isRTL = user?.language === 'ar';
+  const isRTL = false;
 
   const pickImage = async () => {
     if (Platform.OS !== 'web') {
