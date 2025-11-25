@@ -112,6 +112,27 @@ export default function HomeScreen() {
     loadSearchForm();
   }, []);
 
+  useEffect(() => {
+    if (isLoadingSearchForm || from) return;
+
+    (async () => {
+      try {
+        const { status } = await Location.requestForegroundPermissionsAsync();
+        if (status !== "granted") return;
+
+        const loc = await Location.getCurrentPositionAsync({});
+        const nearestAirport = findNearestAirport(
+          loc.coords.latitude,
+          loc.coords.longitude
+        );
+
+        if (nearestAirport) setFrom(nearestAirport);
+      } catch (e) {
+        console.log("AUTO-LOCATION error:", e);
+      }
+    })();
+  }, [isLoadingSearchForm, from]);
+
   const loadSearchForm = async () => {
     try {
       const stored = await AsyncStorage.getItem(SEARCH_FORM_STORAGE_KEY);
@@ -450,13 +471,29 @@ export default function HomeScreen() {
       const hasPermission = await requestLocationPermissionWithExplanation();
       
       if (!hasPermission) {
-        setIsLoadingLocation(false);
         return;
       }
 
-      const location = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
-      });
+      const servicesEnabled = await Location.hasServicesEnabledAsync();
+
+      if (!servicesEnabled) {
+        Alert.alert(
+          isRTL ? 'خدمات الموقع متوقفة' : 'Location Services Disabled',
+          isRTL
+            ? 'يرجى تفعيل خدمات الموقع من الإعدادات ثم المحاولة مرة أخرى'
+            : 'Please enable location services in Settings and try again',
+        );
+        return;
+      }
+
+      const location = await Promise.race([
+        Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.Balanced,
+        }),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error('Location timeout')), 10000)
+        ),
+      ]);
 
       const nearestAirport = findNearestAirport(
         location.coords.latitude,
@@ -1107,27 +1144,46 @@ export default function HomeScreen() {
                   try {
                     const { status } = await Location.requestForegroundPermissionsAsync();
                     
-                    if (status === 'granted') {
-                      const location = await Location.getCurrentPositionAsync({
-                        accuracy: Location.Accuracy.Balanced,
-                      });
-                      
-                      const nearestAirport = findNearestAirport(
-                        location.coords.latitude,
-                        location.coords.longitude
+                    if (status !== 'granted') {
+                      return;
+                    }
+
+                    const servicesEnabled = await Location.hasServicesEnabledAsync();
+
+                    if (!servicesEnabled) {
+                      Alert.alert(
+                        isRTL ? 'خدمات الموقع متوقفة' : 'Location Services Disabled',
+                        isRTL
+                          ? 'يرجى تفعيل خدمات الموقع من الإعدادات ثم المحاولة مرة أخرى'
+                          : 'Please enable location services in Settings and try again',
                       );
-                      
-                      if (nearestAirport) {
-                        setFrom(nearestAirport);
-                        if (isNative) {
-                          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-                        }
-                      } else {
-                        Alert.alert(
-                          'لم يتم العثور على مطارات',
-                          'لم نتمكن من العثور على مطار قريب من موقعك'
-                        );
+                      return;
+                    }
+
+                    const location = await Promise.race([
+                      Location.getCurrentPositionAsync({
+                        accuracy: Location.Accuracy.Balanced,
+                      }),
+                      new Promise<never>((_, reject) =>
+                        setTimeout(() => reject(new Error('Location timeout')), 10000)
+                      ),
+                    ]);
+                    
+                    const nearestAirport = findNearestAirport(
+                      location.coords.latitude,
+                      location.coords.longitude
+                    );
+                    
+                    if (nearestAirport) {
+                      setFrom(nearestAirport);
+                      if (isNative) {
+                        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
                       }
+                    } else {
+                      Alert.alert(
+                        'لم يتم العثور على مطارات',
+                        'لم نتمكن من العثور على مطار قريب من موقعك'
+                      );
                     }
                   } catch (error) {
                     console.error('Error getting location:', error);

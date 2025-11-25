@@ -86,27 +86,9 @@ function RootLayoutNav() {
           }}
         />
 
-        <Stack.Screen
-          name="privacy"
-          options={{
-            title: "سياسة الخصوصية",
-            presentation: "modal",
-          }}
-        />
-        <Stack.Screen
-          name="terms"
-          options={{
-            title: "الشروط والأحكام",
-            presentation: "modal",
-          }}
-        />
-        <Stack.Screen
-          name="about"
-          options={{
-            title: "حول التطبيق",
-            presentation: "modal",
-          }}
-        />
+        <Stack.Screen name="privacy" options={{ headerShown: false }} />
+        <Stack.Screen name="terms" options={{ headerShown: false }} />
+        <Stack.Screen name="about" options={{ headerShown: false }} />
 
         <Stack.Screen
           name="smart-navigation-demo"

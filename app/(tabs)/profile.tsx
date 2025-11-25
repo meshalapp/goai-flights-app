@@ -14,7 +14,6 @@ import {
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
-  Globe,
   ChevronRight,
   Shield,
   FileText,
@@ -30,7 +29,6 @@ import { useUser } from '@/providers/UserProvider';
 import { typography, spacing, radius, shadows } from '@/constants/theme';
 import { translations } from '@/constants/translations';
 import ProfilePhotoUploader from '@/components/ProfilePhotoUploader';
-import CurrencyPicker from '@/components/CurrencyPicker';
 
 
 
@@ -190,19 +188,6 @@ export default function ProfileScreen() {
               {isGuest ? t.createAccount : t.editProfile}
             </Text>
           </TouchableOpacity>
-        </View>
-
-        <View style={[styles.section, { backgroundColor: colors.card }]}>
-          <Text style={[styles.sectionHeader, { color: colors.secondaryText }]}>
-            {t.preferences}
-          </Text>
-          <View style={[styles.settingItem, { borderBottomWidth: 0 }]}>
-            <View style={[styles.settingLeft, isRTL && styles.settingLeftRTL]}>
-              <Globe size={20} color={colors.primary} />
-              <Text style={[styles.settingTitle, { color: colors.text }]}>{t.currency}</Text>
-            </View>
-            <CurrencyPicker />
-          </View>
         </View>
 
         <View style={[styles.section, { backgroundColor: colors.card }]}>
