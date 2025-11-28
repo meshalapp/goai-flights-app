@@ -724,30 +724,7 @@ export default function HomeScreen() {
                   onPress={() => setFocusedField('from')}
                   activeOpacity={0.7}
                 >
-                  <View style={styles.inputContent}>
-                    <Text
-                      style={[
-                        styles.inputText,
-                        { color: from ? colors.text : colors.placeholder }
-                      ]}
-                    >
-                      {from ? `${isRTL && from.cityAr ? from.cityAr : from.city} (${from.code})` : t.selectDeparture}
-                    </Text>
-                  </View>
-                  <MapPin size={18} color={colors.secondaryText} />
                   <View style={styles.inputActions}>
-                    <TouchableOpacity
-                      onPress={handleUseMyLocation}
-                      disabled={isLoadingLocation}
-                      activeOpacity={0.7}
-                      style={styles.locationIconButton}
-                    >
-                      {isLoadingLocation ? (
-                        <ActivityIndicator size="small" color={colors.primary} />
-                      ) : (
-                        <Locate size={18} color={colors.primary} />
-                      )}
-                    </TouchableOpacity>
                     <TouchableOpacity
                       onPress={swapAirports}
                       activeOpacity={0.7}
@@ -772,6 +749,29 @@ export default function HomeScreen() {
                         <ArrowUpDown size={16} color={colors.primary} strokeWidth={2} />
                       </Animated.View>
                     </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={handleUseMyLocation}
+                      disabled={isLoadingLocation}
+                      activeOpacity={0.7}
+                      style={styles.locationIconButton}
+                    >
+                      {isLoadingLocation ? (
+                        <ActivityIndicator size="small" color={colors.primary} />
+                      ) : (
+                        <Locate size={18} color={colors.primary} />
+                      )}
+                    </TouchableOpacity>
+                  </View>
+                  <MapPin size={18} color={colors.secondaryText} />
+                  <View style={styles.inputContent}>
+                    <Text
+                      style={[
+                        styles.inputText,
+                        { color: from ? colors.text : colors.placeholder }
+                      ]}
+                    >
+                      {from ? `${isRTL && from.cityAr ? from.cityAr : from.city} (${from.code})` : t.selectDeparture}
+                    </Text>
                   </View>
                 </TouchableOpacity>
 
@@ -798,6 +798,7 @@ export default function HomeScreen() {
                   onPress={() => setFocusedField('to')}
                   activeOpacity={0.7}
                 >
+                  <MapPin size={18} color={colors.secondaryText} />
                   <View style={styles.inputContent}>
                     <Text
                       style={[
@@ -808,7 +809,6 @@ export default function HomeScreen() {
                       {to ? `${isRTL && to.cityAr ? to.cityAr : to.city} (${to.code})` : t.selectDestination}
                     </Text>
                   </View>
-                  <MapPin size={18} color={colors.secondaryText} />
                 </TouchableOpacity>
               </View>
             </View>
@@ -1403,7 +1403,7 @@ const styles = StyleSheet.create({
     fontWeight: '700' as const,
   },
   inputWrapper: {
-    flexDirection: 'row-reverse',
+    flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
@@ -1422,7 +1422,6 @@ const styles = StyleSheet.create({
   },
   inputContent: {
     flex: 1,
-    alignItems: 'flex-end',
     justifyContent: 'center',
   },
   inputText: {
@@ -1431,7 +1430,6 @@ const styles = StyleSheet.create({
     fontWeight: '400' as const,
     textAlign: 'right',
     writingDirection: 'rtl',
-    width: '100%',
   },
   inputTextFilled: {
     fontWeight: '600' as const,
