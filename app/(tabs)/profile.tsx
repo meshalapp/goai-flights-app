@@ -10,7 +10,7 @@ import {
   TextInput,
   Modal,
   Animated,
-
+  I18nManager,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
@@ -49,7 +49,7 @@ export default function ProfileScreen() {
   });
   
   const t = translations['ar']; // Force Arabic language only
-  const isRTL = false;
+  const isRTL = I18nManager.isRTL;
   const isGuest = !user?.name || user?.name === '' || user?.name === 'Guest User';
 
 

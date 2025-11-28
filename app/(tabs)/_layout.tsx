@@ -19,6 +19,9 @@ export default function TabLayout() {
           backgroundColor: colors.card,
           borderTopColor: colors.separator,
         },
+        tabBarLabelStyle: {
+          writingDirection: "rtl",
+        },
         headerStyle: {
           backgroundColor: colors.background,
         },

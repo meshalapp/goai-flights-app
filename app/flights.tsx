@@ -8,6 +8,7 @@ import {
   Dimensions,
   Platform,
   Animated,
+  I18nManager,
 } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -52,7 +53,7 @@ export default function GoaiFlightWidget() {
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const spinnerAnim = useRef(new Animated.Value(0)).current;
 
-  const isRTL = false; // Force LTR layout
+  const isRTL = I18nManager.isRTL; // Match app-wide RTL setting
   const language = 'ar'; // Force Arabic language only
 
   useEffect(() => {

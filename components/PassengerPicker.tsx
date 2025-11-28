@@ -7,6 +7,7 @@ import {
   Modal,
   Platform,
   Animated,
+  I18nManager,
 } from 'react-native';
 import { Users, X, Plus, Minus } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
@@ -37,7 +38,7 @@ export default function PassengerPicker({
 }: PassengerPickerProps) {
   const { colors } = useTheme();
   const { user } = useUser();
-  const isRTL = user?.language === 'ar';
+  const isRTL = true; // Force RTL for Arabic app
   const insets = useSafeAreaInsets();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [tempValue, setTempValue] = useState(value);
@@ -184,28 +185,30 @@ export default function PassengerPicker({
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel || label}
       >
-        <View style={[styles.pickerContent, isRTL && styles.pickerContentRTL]}>
-          <Users size={20} color={getTotalPassengers(value) > 0 ? colors.primary : colors.secondaryText} />
+        <View style={styles.pickerContent}>
+          <Users size={20} color={colors.secondaryText} />
           <View style={styles.pickerTextContainer}>
-            <Text style={[
-              styles.pickerLabel, 
-              { 
-                color: colors.secondaryText,
-                writingDirection: isRTL ? 'rtl' : 'ltr',
-                textAlign: isRTL ? 'right' : 'left'
-              }
-            ]}>{label}</Text>
+            <Text
+              style={[
+                styles.pickerLabel,
+                {
+                  color: colors.secondaryText,
+                  writingDirection: 'rtl',
+                  textAlign: 'right',
+                },
+              ]}
+            >
+              {label}
+            </Text>
             <Text
               style={[
                 styles.pickerValue,
                 {
-                  color:
-                    getTotalPassengers(value) > 0 ? colors.text : colors.placeholder,
-                  writingDirection: isRTL ? 'rtl' : 'ltr',
-                  textAlign: isRTL ? 'right' : 'left',
+                  color: getTotalPassengers(value) > 0 ? colors.text : colors.placeholder,
+                  writingDirection: 'rtl',
+                  textAlign: 'right',
                 },
               ]}
-              numberOfLines={1}
             >
               {formatPassengers(value)}
             </Text>
@@ -396,7 +399,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   pickerContent: {
-    flexDirection: 'row',
+    flexDirection: 'row-reverse',
     alignItems: 'center',
     gap: spacing.md,
     paddingHorizontal: spacing.md,
@@ -408,6 +411,7 @@ const styles = StyleSheet.create({
   pickerTextContainer: {
     flex: 1,
     gap: spacing.xs / 2,
+    alignItems: 'flex-end',
   },
   pickerLabel: {
     ...typography.caption1,

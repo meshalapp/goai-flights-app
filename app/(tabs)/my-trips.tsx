@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Platform,
+  I18nManager,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Plane, ChevronRight, Calendar } from 'lucide-react-native';
@@ -25,7 +26,7 @@ export default function MyTripsScreen() {
   const insets = useSafeAreaInsets();
   
   const t = translations['ar']; // Force Arabic language only
-  const isRTL = false;
+  const isRTL = I18nManager.isRTL;
 
   const upcomingTrips = bookings.filter((b) => b.status === 'upcoming');
   const pastTrips = bookings.filter((b) => b.status === 'completed');

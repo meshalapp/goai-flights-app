@@ -15,7 +15,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.goaiapp.flights",
-      "buildNumber": "1",
+      "buildNumber": "9",
       "infoPlist": {
         "CFBundleDevelopmentRegion": "ar",
         "CFBundleLocalizations": [

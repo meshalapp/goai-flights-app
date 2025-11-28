@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Platform,
+  I18nManager,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
@@ -26,7 +27,7 @@ export default function TripDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   
   const t = translations['ar']; // Force Arabic language only
-  const isRTL = false;
+  const isRTL = I18nManager.isRTL;
 
   const booking = bookings.find((b) => b.id === id);
 

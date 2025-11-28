@@ -7,6 +7,7 @@ import {
   Modal,
   Platform,
   Animated,
+  I18nManager,
 } from 'react-native';
 import { Calendar, X, ChevronLeft, ChevronRight } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
@@ -167,7 +168,7 @@ export default function DatePicker({
     outputRange: [0, 1],
   });
 
-  const isRTL = false;
+  const isRTL = true; // Force RTL for Arabic app
   const locale = 'ar'; // Force Arabic language only
   const weekDays = isRTL 
     ? ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']
@@ -199,29 +200,32 @@ export default function DatePicker({
         accessibilityLabel={accessibilityLabel || label}
         disabled={disabled}
       >
-        <View style={[styles.pickerContent, isRTL && styles.pickerContentRTL]}>
-          <Calendar size={20} color={value ? colors.primary : colors.secondaryText} />
+        <View style={styles.pickerContent}>
+          <Calendar size={20} color={colors.secondaryText} />
           <View style={styles.pickerTextContainer}>
-            <Text style={[
-              styles.pickerLabel, 
-              { 
-                color: colors.secondaryText,
-                writingDirection: isRTL ? 'rtl' : 'ltr',
-                textAlign: isRTL ? 'right' : 'left'
-              }
-            ]}>{label}</Text>
+            <Text
+              style={[
+                styles.pickerLabel,
+                {
+                  color: colors.secondaryText,
+                  writingDirection: 'rtl',
+                  textAlign: 'right',
+                },
+              ]}
+            >
+              {label}
+            </Text>
             <Text
               style={[
                 styles.pickerValue,
-                { 
+                {
                   color: value ? colors.text : colors.placeholder,
-                  writingDirection: isRTL ? 'rtl' : 'ltr',
-                  textAlign: isRTL ? 'right' : 'left'
+                  writingDirection: 'rtl',
+                  textAlign: 'right',
                 },
               ]}
-              numberOfLines={1}
             >
-              {formatDate(value)}
+              {value ? formatDate(value) : placeholder}
             </Text>
           </View>
         </View>
@@ -383,7 +387,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   pickerContent: {
-    flexDirection: 'row',
+    flexDirection: 'row-reverse',
     alignItems: 'center',
     gap: spacing.md,
     paddingHorizontal: spacing.md,
@@ -395,6 +399,7 @@ const styles = StyleSheet.create({
   pickerTextContainer: {
     flex: 1,
     gap: spacing.xs / 2,
+    alignItems: 'flex-end',
   },
   pickerLabel: {
     ...typography.caption1,

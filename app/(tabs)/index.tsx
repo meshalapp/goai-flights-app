@@ -15,6 +15,7 @@ import {
   LayoutAnimation,
   UIManager,
   Dimensions,
+  I18nManager,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { BlurView } from 'expo-blur';
@@ -80,7 +81,7 @@ export default function HomeScreen() {
   const router = useRouter();
   
   const t = translations['ar']; // Force Arabic language only
-  const isRTL = user?.language === 'ar';
+  const isRTL = I18nManager.isRTL;
   const isNative = Platform.OS === 'ios' || Platform.OS === 'android';
   
   const [from, setFrom] = useState<Airport | null>(null);
@@ -630,22 +631,47 @@ export default function HomeScreen() {
   return (
     <View style={[styles.container, { backgroundColor: colors.background, paddingTop: insets.top + spacing.md }]}>
       <View style={styles.content}>
-        <View style={styles.headerSection}>
+        {/* Header Section - RTL */}
+        <View style={[styles.headerSection, isRTL && styles.headerSectionRTL]}>
           <Text style={[styles.logo, { color: colors.primary }]}>GOAI</Text>
-          <Text style={[
-            styles.greeting, 
-            { 
-              color: colors.text,
-              writingDirection: isRTL ? 'rtl' : 'ltr',
-              textAlign: isRTL ? 'right' : 'left'
-            }
-          ]}>
+          <Text
+            style={[
+              styles.greeting,
+              isRTL && styles.greetingRTL,
+              { color: colors.text }
+            ]}
+          >
             {t.greeting || 'Where to?'}
           </Text>
         </View>
 
         <View style={[styles.searchCard, { backgroundColor: colors.card }]}>
-          <View style={styles.tripTypeContainer}>
+          {/* Trip Type Tabs - RTL */}
+          <View style={[styles.tripTypeContainer, isRTL && styles.tripTypeContainerRTL]}>
+            <TouchableOpacity
+              style={[
+                styles.tripTypeButton,
+                tripType === 'round-trip' && { backgroundColor: colors.primary },
+                tripType !== 'round-trip' && { backgroundColor: colors.secondaryBackground },
+              ]}
+              onPress={() => {
+                if (Platform.OS !== 'web') {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                }
+                LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+                setTripType('round-trip');
+              }}
+              activeOpacity={0.8}
+            >
+              <Text
+                style={[
+                  styles.tripTypeText,
+                  { color: tripType === 'round-trip' ? '#FFFFFF' : colors.text },
+                ]}
+              >
+                {t.roundTrip}
+              </Text>
+            </TouchableOpacity>
             <TouchableOpacity
               style={[
                 styles.tripTypeButton,
@@ -671,65 +697,50 @@ export default function HomeScreen() {
                 {t.oneWay}
               </Text>
             </TouchableOpacity>
-            <TouchableOpacity
-              style={[
-                styles.tripTypeButton,
-                tripType === 'round-trip' && { backgroundColor: colors.primary },
-                tripType !== 'round-trip' && { backgroundColor: colors.secondaryBackground },
-              ]}
-              onPress={() => {
-                if (Platform.OS !== 'web') {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                }
-                LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-                setTripType('round-trip');
-              }}
-              activeOpacity={0.8}
-            >
-              <Text
-                style={[
-                  styles.tripTypeText,
-                  { color: tripType === 'round-trip' ? '#FFFFFF' : colors.text },
-                ]}
-              >
-                {t.roundTrip}
-              </Text>
-            </TouchableOpacity>
           </View>
 
+          {/* Location Fields Section */}
           <View style={styles.locationSection}>
             <View style={styles.airportFieldsContainer}>
-              <View style={[styles.locationHeader, isRTL && styles.rtlRow]}>
-                <Text style={[styles.locationHeaderText, { color: colors.secondaryText }]}>{t.from}</Text>
+              {/* From Label */}
+              <View style={styles.locationHeader}>
+                <Text
+                  style={[
+                    styles.locationHeaderText,
+                    { color: colors.secondaryText }
+                  ]}
+                >
+                  {t.from}
+                </Text>
               </View>
 
               <View style={[styles.mergedFieldsContainer, { backgroundColor: colors.secondaryBackground }]}>
+                {/* From Field - RTL */}
                 <TouchableOpacity
-                  style={[styles.inputWrapper, isRTL && styles.inputWrapperRTL, from && styles.inputWrapperFilled]}
+                  style={[
+                    styles.inputWrapper,
+                    from && styles.inputWrapperFilled,
+                  ]}
                   onPress={() => setFocusedField('from')}
                   activeOpacity={0.7}
                 >
-                  <MapPin size={20} color={colors.secondaryText} />
-                  <View style={[styles.inputContent, isRTL && styles.inputContentRTL]}>
+                  <View style={styles.inputContent}>
                     <Text
                       style={[
                         styles.inputText,
-                        { 
-                          color: from ? colors.text : colors.placeholder,
-                          writingDirection: isRTL ? 'rtl' : 'ltr',
-                          textAlign: isRTL ? 'right' : 'left'
-                        },
+                        { color: from ? colors.text : colors.placeholder }
                       ]}
                     >
                       {from ? `${isRTL && from.cityAr ? from.cityAr : from.city} (${from.code})` : t.selectDeparture}
                     </Text>
                   </View>
+                  <MapPin size={18} color={colors.secondaryText} />
                   <View style={styles.inputActions}>
                     <TouchableOpacity
                       onPress={handleUseMyLocation}
                       disabled={isLoadingLocation}
                       activeOpacity={0.7}
-                      style={[styles.locationIconButton, isRTL && styles.locationIconButtonRTL]}
+                      style={styles.locationIconButton}
                     >
                       {isLoadingLocation ? (
                         <ActivityIndicator size="small" color={colors.primary} />
@@ -740,7 +751,7 @@ export default function HomeScreen() {
                     <TouchableOpacity
                       onPress={swapAirports}
                       activeOpacity={0.7}
-                      style={[styles.embeddedSwapButton, isRTL && styles.embeddedSwapButtonRTL]}
+                      style={styles.embeddedSwapButton}
                     >
                       <Animated.View
                         style={[
@@ -766,35 +777,44 @@ export default function HomeScreen() {
 
                 <View style={[styles.fieldSeparator, { backgroundColor: colors.separator }]} />
 
-                <View style={[styles.locationHeaderInline, { backgroundColor: colors.secondaryBackground }, isRTL && styles.rtlRow]}>
-                  <Text style={[styles.locationHeaderText, { color: colors.secondaryText }]}>{t.to}</Text>
+                {/* To Label */}
+                <View style={[styles.locationHeaderInline, { backgroundColor: colors.secondaryBackground }]}>
+                  <Text
+                    style={[
+                      styles.locationHeaderText,
+                      { color: colors.secondaryText }
+                    ]}
+                  >
+                    {t.to}
+                  </Text>
                 </View>
 
+                {/* To Field - RTL */}
                 <TouchableOpacity
-                  style={[styles.inputWrapper, isRTL && styles.inputWrapperRTL, to && styles.inputWrapperFilled]}
+                  style={[
+                    styles.inputWrapper,
+                    to && styles.inputWrapperFilled,
+                  ]}
                   onPress={() => setFocusedField('to')}
                   activeOpacity={0.7}
                 >
-                  <MapPin size={20} color={colors.secondaryText} />
-                  <View style={[styles.inputContent, isRTL && styles.inputContentRTL]}>
+                  <View style={styles.inputContent}>
                     <Text
                       style={[
                         styles.inputText,
-                        { 
-                          color: to ? colors.text : colors.placeholder,
-                          writingDirection: isRTL ? 'rtl' : 'ltr',
-                          textAlign: isRTL ? 'right' : 'left'
-                        },
+                        { color: to ? colors.text : colors.placeholder }
                       ]}
                     >
                       {to ? `${isRTL && to.cityAr ? to.cityAr : to.city} (${to.code})` : t.selectDestination}
                     </Text>
                   </View>
+                  <MapPin size={18} color={colors.secondaryText} />
                 </TouchableOpacity>
               </View>
             </View>
           </View>
 
+          {/* Date Row - RTL */}
           <View style={[styles.row, isRTL && styles.rowRTL]}>
             <View style={styles.halfWidth}>
               <DatePicker
@@ -858,15 +878,18 @@ export default function HomeScreen() {
           </Text>
         </View>
 
+        {/* Popular Destinations Footer - RTL */}
         <View style={styles.section}>
-          <Text style={[
-            styles.sectionTitle, 
-            { 
-              color: colors.text,
-              textAlign: isRTL ? 'right' : 'left',
-              writingDirection: isRTL ? 'rtl' : 'ltr'
-            }
-          ]}>
+          <Text
+            style={[
+              styles.sectionTitle,
+              {
+                color: colors.text,
+                textAlign: 'right',
+                writingDirection: 'rtl',
+              },
+            ]}
+          >
             {t.popularDestinations} :
           </Text>
           <ScrollView
@@ -874,7 +897,7 @@ export default function HomeScreen() {
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={[
               styles.destinationsScroll,
-              isRTL && { flexDirection: 'row-reverse' }
+              { flexDirection: 'row-reverse' }
             ]}
           >
             {popularDestinations.slice(0, 6).map((dest) => (
@@ -896,7 +919,7 @@ export default function HomeScreen() {
                 }}
                 activeOpacity={0.7}
               >
-                <Text style={[styles.destinationText, { color: colors.secondaryText }]}>
+                <Text style={[styles.destinationText, { color: colors.secondaryText, writingDirection: 'rtl', textAlign: 'center' }]}>
                   {dest.name}
                 </Text>
               </TouchableOpacity>
@@ -1309,10 +1332,9 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   inputActions: {
-    flexDirection: 'row',
+    flexDirection: 'row-reverse',
     alignItems: 'center',
     gap: spacing.xs,
-    marginLeft: 'auto',
   },
   locationIconButton: {
     width: 32,
@@ -1343,25 +1365,29 @@ const styles = StyleSheet.create({
     marginHorizontal: spacing.md,
   },
   locationHeader: {
-    flexDirection: 'row',
+    flexDirection: 'row-reverse',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'flex-end',
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.xs,
+    textAlign: 'right',
   },
   locationHeaderInline: {
-    flexDirection: 'row',
+    flexDirection: 'row-reverse',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'flex-end',
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
     paddingBottom: spacing.xs,
+    textAlign: 'right',
   },
   locationHeaderText: {
     ...typography.caption1,
     fontWeight: '700' as const,
     textTransform: 'uppercase',
     letterSpacing: 1,
+    textAlign: 'right',
+    writingDirection: 'rtl',
   },
   locationButton: {
     flexDirection: 'row',
@@ -1377,15 +1403,12 @@ const styles = StyleSheet.create({
     fontWeight: '700' as const,
   },
   inputWrapper: {
-    flexDirection: 'row',
+    flexDirection: 'row-reverse',
     alignItems: 'center',
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
     minHeight: 48,
     gap: spacing.sm,
-  },
-  inputWrapperRTL: {
-    flexDirection: 'row-reverse',
   },
   inputWrapperFilled: {
     backgroundColor: 'transparent',
@@ -1399,15 +1422,16 @@ const styles = StyleSheet.create({
   },
   inputContent: {
     flex: 1,
-    justifyContent: 'center',
-  },
-  inputContentRTL: {
     alignItems: 'flex-end',
+    justifyContent: 'center',
   },
   inputText: {
     ...typography.body,
     fontSize: 17,
     fontWeight: '400' as const,
+    textAlign: 'right',
+    writingDirection: 'rtl',
+    width: '100%',
   },
   inputTextFilled: {
     fontWeight: '600' as const,
@@ -1459,9 +1483,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: spacing.md,
     marginBottom: spacing.lg,
-  },
-  rowRTL: {
-    flexDirection: 'row-reverse',
   },
   halfWidth: {
     flex: 1,
@@ -1830,5 +1851,48 @@ const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'center',
     opacity: 0.7,
+  },
+  // RTL Styles
+  headerSectionRTL: {
+    flexDirection: 'row-reverse',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  greetingRTL: {
+    writingDirection: 'rtl',
+    textAlign: 'right',
+    flexShrink: 1,
+  },
+  tripTypeContainerRTL: {
+    flexDirection: 'row-reverse',
+  },
+  locationHeaderRTL: {
+    flexDirection: 'row-reverse',
+    alignItems: 'flex-end',
+  },
+  locationHeaderInlineRTL: {
+    flexDirection: 'row-reverse',
+    alignItems: 'flex-end',
+  },
+  locationHeaderTextRTL: {
+    textAlign: 'right',
+    writingDirection: 'rtl',
+  },
+  inputWrapperRTL: {
+    flexDirection: 'row-reverse',
+  },
+  inputContentRTL: {
+    flex: 1,
+    alignItems: 'flex-end',
+  },
+  inputTextRTL: {
+    writingDirection: 'rtl',
+    textAlign: 'right',
+  },
+  inputActionsRTL: {
+    flexDirection: 'row-reverse',
+  },
+  rowRTL: {
+    flexDirection: 'row-reverse',
   },
 });
